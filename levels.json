@@ -1,605 +1,212 @@
 {
   "schema": "warm-bistro-pack",
-  "version": "2027.01.02",
-  "name": "雪夜加餐与四季新章",
-  "note": "番外篇：6 章 24 桌（printf / for / 数组函数 / while·do-while·break·continue / double 小数 / 递归 / 排序二分 / 压轴综合）。",
+  "version": "2027.02.01",
+  "name": "深夜加餐 · 番外小灶",
+  "note": "番外小灶：3 章 8 桌，从长街 2000 桌里挑出来的加餐小菜（基础/数组/递归/指针/字符串/DP 各来一碟）。",
   "chapters": [
     {
-      "title": "第二十三章 · 雪夜加餐"
+      "title": "番外一 · 灶边加餐"
     },
     {
-      "title": "第二十四章 · 灶火与耐性"
+      "title": "番外二 · 窗台小灶"
     },
     {
-      "title": "第二十五章 · 灶上的小数"
-    },
-    {
-      "title": "第二十六章 · 会喊自己的年糕"
-    },
-    {
-      "title": "第二十七章 · 排排坐的凳子"
-    },
-    {
-      "title": "第二十八章 · 掌柜年终考核"
+      "title": "番外三 · 打烊之后"
     }
   ],
   "levels": [
     {
-      "id": "gh_snow_1",
+      "name": "番外加餐 · 三样并一单",
+      "icon": "🥣",
+      "tag": "整除与取余",
+      "brief": "<b>37</b> 颗汤圆，每碗装 <b>8</b> 颗。能装满几碗、还剩几颗？输出 <b>每碗装 3 个，还剩 2 个</b> 这种格式：<b>装满 4 碗，还剩 5 颗</b>。",
+      "teach": "<h4>商和余数：/ 与 %</h4><p><code>n / m</code> 是能装满几碗（整数除法自动砍掉小数），<code>n % m</code> 是剩下的零头。</p><div class=\"newsnip\">int n = 17, m = 5;\nint q = n / m;   // 3 碗\nint r = n % m;   // 剩 2 颗\nprintf(\"装满 %d 碗，还剩 %d 颗\\n\", q, r);</div><ul><li><code>/</code> 两边都是整数时，结果只留整数部分</li><li><code>%</code> 取余数，余数一定比除数小</li><li>两个结果各用一个变量接住，再一起打印</li></ul>",
+      "demo": "#include <stdio.h>\n\nint main() {\n    int n = 17, m = 5;\n    printf(\"示例：装满 %d 碗，还剩 %d 颗\\n\", n / m, n % m);\n    return 0;\n}",
+      "notes": [
+        "<code>37 / 8</code> 得到能装满的碗数。",
+        "<code>37 % 8</code> 得到装不满剩下的颗数。",
+        "示例 17 颗每碗 5 颗：3 碗余 2 颗；你的数更大，方法一样。"
+      ],
+      "starter": "#include <stdio.h>\n\nint main() {\n    int n = 37, m = 8;\n    // 求 n / m 和 n % m\n    int q = 0, r = 0;\n\n    printf(\"装满 %d 碗，还剩 %d 颗\\n\", q, r);\n    return 0;\n}",
+      "solution": "#include <stdio.h>\n\nint main() {\n    int n = 37, m = 8;\n    int q = n / m, r = n % m;\n    printf(\"装满 %d 碗，还剩 %d 颗\\n\", q, r);\n    return 0;\n}",
+      "target": [
+        "装满 4 碗，还剩 5 颗"
+      ],
+      "hint": "把 <code>int q = 0, r = 0;</code> 改成 <code>int q = n / m, r = n % m;</code>。",
+      "id": "gh_deep_1",
       "chap": 1,
-      "name": "雪夜的第一碗汤",
-      "icon": "🍲",
-      "tag": "printf 输出",
-      "xp": 130,
-      "coin": 10,
-      "brief": "下雪了，门口来了一只冻得直跺脚的小刺猬。先把热汤的招牌挂出去——按顺序打印这四行：<b>=== 雪夜加餐 ===</b> ／ <b>热可可 12</b> ／ <b>烤红薯 8</b> ／ <b>小汤圆 6</b>",
-      "teach": "<h4>四条 printf，四行字</h4><p>想让屏幕出现四行字，就写四条 <code>printf</code>；每一行最后都别忘写 <code>\\n</code>，不然下一句会挤到同一行里去。</p><div class=\"newsnip\">printf(\"=== 今日例汤 ===\\n\");\nprintf(\"玉米排骨 10\\n\");</div><ul><li><code>\\n</code> 是换行符，写在哪就在哪换行</li><li>等号、空格、数字都要和题目里一字不差</li><li>每条语句结尾都要有分号 <code>;</code></li></ul>",
-      "demo": "#include <stdio.h>\n\nint main() {\n    printf(\"=== 今日例汤 ===\\n\");\n    printf(\"玉米排骨 10\\n\");\n    printf(\"萝卜牛腩 14\\n\");\n    return 0;\n}",
-      "notes": [
-        "<code>printf(\"文字\\n\");</code>：把双引号里的字原样打印出来，<code>\\n</code> 负责换行。",
-        "示例里第一行是招牌：<code>=== 今日例汤 ===</code>；你的招牌写的是 <code>=== 雪夜加餐 ===</code>。",
-        "第二行开始是「菜名 + 空格 + 价钱」，每一行各写一条 printf，末尾都带 <code>\\n</code>。",
-        "四条都写完，最后再 <code>return 0;</code> 收尾。"
-      ],
-      "starter": "#include <stdio.h>\n\nint main() {\n    printf(\"=== 雪夜加餐 ===\\n\");\n    // 再把后面三行补上：热可可、烤红薯、小汤圆\n\n    return 0;\n}",
-      "solution": "#include <stdio.h>\n\nint main() {\n    printf(\"=== 雪夜加餐 ===\\n\");\n    printf(\"热可可 12\\n\");\n    printf(\"烤红薯 8\\n\");\n    printf(\"小汤圆 6\\n\");\n    return 0;\n}",
-      "target": [
-        "=== 雪夜加餐 ===",
-        "热可可 12",
-        "烤红薯 8",
-        "小汤圆 6"
-      ],
-      "hint": "还差三行，一行一条：<code>printf(\"热可可 12\\n\");</code>，再把烤红薯、小汤圆照着写出来。"
+      "boss": false,
+      "xp": 62,
+      "coin": 5
     },
     {
-      "id": "gh_snow_2",
+      "name": "番外加餐 · 一口小锅",
+      "icon": "🍥",
+      "tag": "整除与取余",
+      "brief": "<b>20</b> 颗汤圆，每碗装 <b>8</b> 颗。能装满几碗、还剩几颗？输出 <b>每碗装 3 个，还剩 2 个</b> 这种格式：<b>装满 2 碗，还剩 4 颗</b>。",
+      "teach": "<h4>商和余数：/ 与 %</h4><p><code>n / m</code> 是能装满几碗（整数除法自动砍掉小数），<code>n % m</code> 是剩下的零头。</p><div class=\"newsnip\">int n = 17, m = 5;\nint q = n / m;   // 3 碗\nint r = n % m;   // 剩 2 颗\nprintf(\"装满 %d 碗，还剩 %d 颗\\n\", q, r);</div><ul><li><code>/</code> 两边都是整数时，结果只留整数部分</li><li><code>%</code> 取余数，余数一定比除数小</li><li>两个结果各用一个变量接住，再一起打印</li></ul>",
+      "demo": "#include <stdio.h>\n\nint main() {\n    int n = 17, m = 5;\n    printf(\"示例：装满 %d 碗，还剩 %d 颗\\n\", n / m, n % m);\n    return 0;\n}",
+      "notes": [
+        "<code>20 / 8</code> 得到能装满的碗数。",
+        "<code>20 % 8</code> 得到装不满剩下的颗数。",
+        "示例 17 颗每碗 5 颗：3 碗余 2 颗；你的数更大，方法一样。"
+      ],
+      "starter": "#include <stdio.h>\n\nint main() {\n    int n = 20, m = 8;\n    // 求 n / m 和 n % m\n    int q = 0, r = 0;\n\n    printf(\"装满 %d 碗，还剩 %d 颗\\n\", q, r);\n    return 0;\n}",
+      "solution": "#include <stdio.h>\n\nint main() {\n    int n = 20, m = 8;\n    int q = n / m, r = n % m;\n    printf(\"装满 %d 碗，还剩 %d 颗\\n\", q, r);\n    return 0;\n}",
+      "target": [
+        "装满 2 碗，还剩 4 颗"
+      ],
+      "hint": "把 <code>int q = 0, r = 0;</code> 改成 <code>int q = n / m, r = n % m;</code>。",
+      "id": "gh_deep_2",
       "chap": 1,
-      "name": "数铜板的守夜人",
-      "icon": "🪙",
-      "tag": "for 循环",
-      "xp": 150,
-      "coin": 12,
-      "brief": "守夜人每晚往罐子里放铜板：第 1 晚放 1 枚，第 2 晚放 2 枚……第 12 晚放 12 枚。<b>12 个晚上一共攒了多少枚？</b>输出这个数。",
-      "teach": "<h4>for —— 让一句话重复做</h4><p>要加 1 到 12，不用把 12 遍加法手写出来。让 <code>i</code> 从 1 走到 12，每走一步就把 <code>i</code> 加进总和里。</p><div class=\"newsnip\">int sum = 0;\nfor (int i = 1; i &lt;= 5; i++) {\n    sum += i;            // 等价于 sum = sum + i;\n}\nprintf(\"%d\\n\", sum);    // 15</div><ul><li><code>i &lt;= 12</code> 里的等号不能丢，丢了就少算最后一晚</li><li><code>sum</code> 要从 0 开始，不然会把旧值也加进来</li><li><code>%d</code> 是整数的占位符，要被打印的数写在逗号后面</li></ul>",
-      "demo": "#include <stdio.h>\n\nint main() {\n    int sum = 0;\n    for (int i = 1; i <= 5; i++) {\n        sum += i;\n    }\n    printf(\"一共 %d 枚\\n\", sum);\n    return 0;\n}",
-      "notes": [
-        "<code>int sum = 0;</code>：先准备一个空罐子，初始是 0。",
-        "<code>for (int i = 1; i &lt;= 5; i++)</code>：i 从 1 开始，每次加 1，一直到 5 为止，大括号里的内容就会做 5 遍。",
-        "<code>sum += i;</code>：每一遍都把当前这一晚的铜板数倒进罐子里。",
-        "循环结束后 <code>printf(\"%d\\n\", sum);</code> 把总数打印出来。你的题目要数到 12。"
-      ],
-      "starter": "#include <stdio.h>\n\nint main() {\n    int sum = 0;\n    // 用 for 让 i 从 1 走到 12\n\n    printf(\"%d\\n\", sum);\n    return 0;\n}",
-      "solution": "#include <stdio.h>\n\nint main() {\n    int sum = 0;\n    for (int i = 1; i <= 12; i++) {\n        sum += i;\n    }\n    printf(\"%d\\n\", sum);\n    return 0;\n}",
-      "target": [
-        "78"
-      ],
-      "hint": "在注释那里写：<code>for (int i = 1; i &lt;= 12; i++) sum += i;</code>，然后直接出餐。"
+      "boss": false,
+      "xp": 68,
+      "coin": 6
     },
     {
-      "id": "gh_snow_3",
+      "name": "番外加餐 · 排排坐的碗",
+      "icon": "🔎",
+      "tag": "顺序查找",
+      "brief": "单子上的号是 <b>15 28 2 15 4 4 11 23 1</b>。客人要找 <b>4</b>，它排在第几位（从 0 数起）？找不到就输出「没找到」。答案：<b>4 在第 4 位</b>。",
+      "teach": "<h4>从头找，找到就 break</h4><p>用 <code>pos</code> 记位置，一开始设成 -1 表示没找到。</p><div class=\"newsnip\">int pos = -1;\nfor (int i = 0; i &lt; n; i++) {\n    if (a[i] == x) { pos = i; break; }\n}\nif (pos &gt;= 0) printf(\"在第 %d 位\\n\", pos);\nelse printf(\"没找到\\n\");</div><ul><li>找不到时 pos 保持 -1，正好可以用 <code>pos &gt;= 0</code> 判断</li><li>判断相等是 <code>==</code></li></ul>",
+      "demo": "#include <stdio.h>\n\nint main() {\n    int a[5] = {6, 2, 9, 4, 7};\n    int x = 9, pos = -1;\n    for (int i = 0; i < 5; i++) if (a[i] == x) { pos = i; break; }\n    if (pos >= 0) printf(\"示例：%d 在第 %d 位\\n\", x, pos);\n    else printf(\"示例：没找到 %d\\n\", x);\n    return 0;\n}",
+      "notes": [
+        "示例在 {6,2,9,4,7} 里找 9，返回下标 2。",
+        "你的数组 <code>{15, 28, 2, 15, 4, 4, 11, 23, 1}</code>，要找的是 4。",
+        "找到记得 <code>break</code>，找不到时 pos 还是 -1。"
+      ],
+      "starter": "#include <stdio.h>\n\nint main() {\n    int a[9] = {15, 28, 2, 15, 4, 4, 11, 23, 1};\n    int x = 4, pos = -1;\n    // 找到 a[i] == x 就记下 i 并 break\n\n    if (pos >= 0) printf(\"%d 在第 %d 位\\n\", x, pos);\n    else printf(\"没找到 %d\\n\", x);\n    return 0;\n}",
+      "solution": "#include <stdio.h>\n\nint main() {\n    int a[9] = {15, 28, 2, 15, 4, 4, 11, 23, 1};\n    int x = 4, pos = -1;\n    for (int i = 0; i < 9; i++) {\n        if (a[i] == x) { pos = i; break; }\n    }\n    if (pos >= 0) printf(\"%d 在第 %d 位\\n\", x, pos);\n    else printf(\"没找到 %d\\n\", x);\n    return 0;\n}",
+      "target": [
+        "4 在第 4 位"
+      ],
+      "hint": "写 <code>for (int i = 0; i &lt; 9; i++) if (a[i] == x) { pos = i; break; }</code>。",
+      "id": "gh_deep_3",
       "chap": 1,
-      "name": "糖葫芦摊算账",
-      "icon": "🍡",
-      "tag": "数组 + 函数",
-      "xp": 180,
-      "coin": 15,
-      "brief": "糖葫芦摊上 6 串的价钱是 <b>5 8 9 6 7 7</b>。请把 <code>total</code> 和 <code>biggest</code> 两个函数补完：算出一共多少钱、最贵的一串多少钱，按顺序输出两行：<b>sum = 42</b> 和 <b>max = 9</b>。",
-      "teach": "<h4>把一段活儿交给函数</h4><p>「把整排数加起来」和「找出最大的那个」，都是从头到尾扫一遍数组。写成两个函数之后，<code>main</code> 里只要喊一声名字就行。</p><div class=\"newsnip\">int total(int a[], int n) {\n    int s = 0;\n    for (int i = 0; i &lt; n; i++) s += a[i];\n    return s;\n}\n\nint biggest(int a[], int n) {\n    int mx = a[0];              // 先假设第一串最贵\n    for (int i = 1; i &lt; n; i++)\n        if (a[i] &gt; mx) mx = a[i];\n    return mx;\n}</div><ul><li><code>int a[]</code> 当参数：传进来的是数组的第一个地址，函数里直接用 <code>a[i]</code> 取每一项</li><li><code>n</code> 是数组有多长，循环从 0 走到 <code>n - 1</code></li><li>找最大：先请 <code>a[0]</code> 当擂主，后面每一个来挑战，赢了就换人</li></ul>",
-      "demo": "#include <stdio.h>\n\nint total(int a[], int n) {\n    int s = 0;\n    for (int i = 0; i < n; i++) s += a[i];\n    return s;\n}\n\nint main() {\n    int price[4] = {3, 8, 5, 6};\n    printf(\"sum = %d\\n\", total(price, 4));\n    return 0;\n}",
-      "notes": [
-        "示例先演示了求和函数 <code>total</code>：<code>s</code> 从 0 出发，一路把 <code>a[i]</code> 加进去。",
-        "你的 <code>total</code> 已经写好了参数和返回；把 <code>for</code> 循环补在注释的位置，就能算出 6 串的总价。",
-        "<code>biggest</code> 要你自己写：先让 <code>mx = a[0]</code>，再从 <code>i = 1</code> 开始比，遇到更大的就 <code>mx = a[i]</code>。",
-        "两个函数都返回一个 <code>int</code>，<code>main</code> 里用 <code>printf(\"sum = %d\\n\", total(price, 6));</code> 打印。"
-      ],
-      "starter": "#include <stdio.h>\n\n// 求 6 串的总价\nint total(int a[], int n) {\n    int s = 0;\n    // 在这里写循环\n\n    return s;\n}\n\n// 找最贵的一串\nint biggest(int a[], int n) {\n    int mx = 0;\n    // 在这里写循环\n\n    return mx;\n}\n\nint main() {\n    int price[6] = {5, 8, 9, 6, 7, 7};\n    printf(\"sum = %d\\n\", total(price, 6));\n    printf(\"max = %d\\n\", biggest(price, 6));\n    return 0;\n}",
-      "solution": "#include <stdio.h>\n\n// 求 6 串的总价\nint total(int a[], int n) {\n    int s = 0;\n    for (int i = 0; i < n; i++) {\n        s += a[i];\n    }\n    return s;\n}\n\n// 找最贵的一串\nint biggest(int a[], int n) {\n    int mx = a[0];\n    for (int i = 1; i < n; i++) {\n        if (a[i] > mx) mx = a[i];\n    }\n    return mx;\n}\n\nint main() {\n    int price[6] = {5, 8, 9, 6, 7, 7};\n    printf(\"sum = %d\\n\", total(price, 6));\n    printf(\"max = %d\\n\", biggest(price, 6));\n    return 0;\n}",
-      "target": [
-        "sum = 42",
-        "max = 9"
-      ],
-      "hint": "<code>total</code> 里写 <code>for (int i = 0; i &lt; n; i++) s += a[i];</code>；<code>biggest</code> 里先把 <code>mx = a[0];</code>，再循环比较 <code>if (a[i] &gt; mx) mx = a[i];</code>。"
+      "boss": false,
+      "xp": 78,
+      "coin": 7
     },
     {
-      "id": "gh_while_1",
+      "name": "番外加餐 · 会喊自己的勺",
+      "icon": "🥄",
+      "tag": "函数",
+      "brief": "把「求和」和「找最大」写成两个函数，对数组 <b>11 9 7 18</b> 分别算一遍，输出两行：<b>sum = 45</b> 和 <b>max = 18</b>。",
+      "teach": "<h4>把一段活儿交给函数</h4><p>数组当参数要写成 <code>int a[]</code>，长度单独用一个 <code>n</code> 传进去。</p><div class=\"newsnip\">int total(int a[], int n) {\n    int s = 0;\n    for (int i = 0; i &lt; n; i++) s += a[i];\n    return s;\n}\nint biggest(int a[], int n) {\n    int mx = a[0];\n    for (int i = 1; i &lt; n; i++)\n        if (a[i] &gt; mx) mx = a[i];\n    return mx;\n}</div><ul><li>函数里的 <code>return</code> 把结果送回去</li><li>参数里的 <code>n</code> 就是数组长度</li></ul>",
+      "demo": "#include <stdio.h>\n\nint total(int a[], int n) {\n    int s = 0;\n    for (int i = 0; i < n; i++) s += a[i];\n    return s;\n}\n\nint main() {\n    int p[4] = {3, 8, 5, 6};\n    printf(\"示例：sum = %d\\n\", total(p, 4));\n    return 0;\n}",
+      "notes": [
+        "<code>total</code> 参数是 <code>int a[], int n</code>：数组 + 长度。",
+        "把 <code>total</code> 照着示例补完，再照葫芦画瓢写出 <code>biggest</code>。",
+        "你的数组有 4 个数，main 里已经写好调用。"
+      ],
+      "starter": "#include <stdio.h>\n\nint total(int a[], int n) {\n    int s = 0;\n    // 循环累加\n\n    return s;\n}\n\nint biggest(int a[], int n) {\n    int mx = a[0];\n    // 从 1 开始比较\n\n    return mx;\n}\n\nint main() {\n    int p[4] = {11, 9, 7, 18};\n    printf(\"sum = %d\\n\", total(p, 4));\n    printf(\"max = %d\\n\", biggest(p, 4));\n    return 0;\n}",
+      "solution": "#include <stdio.h>\n\nint total(int a[], int n) {\n    int s = 0;\n    for (int i = 0; i < n; i++) s += a[i];\n    return s;\n}\n\nint biggest(int a[], int n) {\n    int mx = a[0];\n    for (int i = 1; i < n; i++) if (a[i] > mx) mx = a[i];\n    return mx;\n}\n\nint main() {\n    int p[4] = {11, 9, 7, 18};\n    printf(\"sum = %d\\n\", total(p, 4));\n    printf(\"max = %d\\n\", biggest(p, 4));\n    return 0;\n}",
+      "target": [
+        "sum = 45",
+        "max = 18"
+      ],
+      "hint": "<code>total</code> 里写 <code>for (int i = 0; i &lt; n; i++) s += a[i];</code>；<code>biggest</code> 里写 <code>for (int i = 1; i &lt; n; i++) if (a[i] &gt; mx) mx = a[i];</code>。",
+      "id": "gh_deep_4",
       "chap": 2,
-      "name": "等一壶水开",
-      "icon": "⏳",
-      "tag": "while 循环",
-      "xp": 140,
-      "coin": 11,
-      "brief": "灶上的水现在是 <b>20℃</b>，每分钟能升 <b>8℃</b>。用 <code>while</code> 一直加温，直到升到 100℃ 为止。一共要等几分钟？输出 <b>需要 10 分钟</b>。",
-      "teach": "<h4>while —— 不知道要做几遍时</h4><p><code>for</code> 适合「知道做几次」；<code>while</code> 只说「只要条件还成立，就继续做」——水温多少分钟能升到 100，我们不用提前算，让它自己涨。</p><div class=\"newsnip\">int t = 20;          // 现在 20℃\nint m = 0;           // 已经等了几分钟\nwhile (t &lt; 100) {    // 还没到 100 就继续\n    t += 8;          // 过一分钟，升 8℃\n    m++;             // 分钟 +1\n}\nprintf(\"%d\\n\", m);  // 10</div><ul><li>条件 <code>t &lt; 100</code> 成立就进大括号；不成立就离开循环</li><li>循环体里一定要有让条件变化的东西（<code>t += 8</code>），不然永远停不下来</li><li>温度到了 100 就不再进循环，所以 <code>m</code> 正好是 10</li></ul>",
-      "demo": "#include <stdio.h>\n\nint main() {\n    int t = 0;\n    int m = 0;\n    while (t < 50) {\n        t += 10;\n        m++;\n    }\n    printf(\"示例：需要 %d 分钟\\n\", m);\n    return 0;\n}",
-      "notes": [
-        "<code>int t = 20;</code> 是水温，<code>int m = 0;</code> 是计时器：都写在循环外面。",
-        "<code>while (t &lt; 100)</code>：水温还没到 100 就进大括号，做两件事：<code>t += 8;</code> 升温，<code>m++;</code> 记一分钟。",
-        "每转一圈温度就涨一点，涨到 100（或更高）时条件变假，循环结束。",
-        "最后 <code>printf(\"需要 %d 分钟\\n\", m);</code> 把分钟数打印出来。"
-      ],
-      "starter": "#include <stdio.h>\n\nint main() {\n    int t = 20;\n    int m = 0;\n    // 用 while 一直加温，直到 t 不小于 100\n\n    printf(\"需要 %d 分钟\\n\", m);\n    return 0;\n}",
-      "solution": "#include <stdio.h>\n\nint main() {\n    int t = 20;\n    int m = 0;\n    while (t < 100) {\n        t += 8;\n        m++;\n    }\n    printf(\"需要 %d 分钟\\n\", m);\n    return 0;\n}",
-      "target": [
-        "需要 10 分钟"
-      ],
-      "hint": "补上：<code>while (t &lt; 100) { t += 8; m++; }</code>，别的不用动。"
+      "boss": false,
+      "xp": 88,
+      "coin": 8
     },
     {
-      "id": "gh_while_2",
-      "chap": 2,
-      "name": "罐子上的数字",
-      "icon": "🔢",
-      "tag": "拆位 % 10",
-      "xp": 146,
-      "coin": 12,
-      "brief": "糖罐上印着 <b>2024</b>。用 <code>while</code> 一位一位拆开：每次 <code>% 10</code> 取出最后一位、<code>/ 10</code> 砍掉最后一位，把各位加起来（2+0+2+4）。输出 <b>各位数字和 = 8</b>。",
-      "teach": "<h4>取末位，砍末位</h4><p>整数对 10 取余得到个位；整数除以 10 会把个位扔掉。反复做，一个很长的数就被一位一位拆完了。</p><div class=\"newsnip\">int n = 1234;\nint s = 0;\nwhile (n &gt; 0) {\n    s += n % 10;   // 取出最后一位\n    n = n / 10;    // 砍掉最后一位\n}\nprintf(\"%d\\n\", s);  // 10</div><ul><li><code>%</code> 是取余数：<code>1234 % 10 = 4</code></li><li>整数 <code>/ 10</code> 会丢掉小数部分：<code>1234 / 10 = 123</code></li><li>每拆一位 n 就短一位，n 变成 0 时循环结束</li></ul>",
-      "demo": "#include <stdio.h>\n\nint main() {\n    int n = 1234;\n    int s = 0;\n    while (n > 0) {\n        printf(\"拆下 %d\\n\", n % 10);\n        s += n % 10;\n        n = n / 10;\n    }\n    printf(\"示例：1234 的数字和 = %d\\n\", s);\n    return 0;\n}",
-      "notes": [
-        "<code>n % 10</code> 拿出当前最后一位数字，加进 <code>s</code>。",
-        "<code>n = n / 10</code> 把已经加过的那一位砍掉，n 变短一位。",
-        "示例里 1234 拆出 4、3、2、1，和是 10；你的 2024 拆出来是 4、2、0、2。",
-        "当 n 变成 0，循环停止，<code>s</code> 就是答案。"
-      ],
-      "starter": "#include <stdio.h>\n\nint main() {\n    int n = 2024;\n    int s = 0;\n    while (n > 0) {\n        // 取出最后一位加进 s，再把 n 砍掉一位\n\n    }\n    printf(\"各位数字和 = %d\\n\", s);\n    return 0;\n}",
-      "solution": "#include <stdio.h>\n\nint main() {\n    int n = 2024;\n    int s = 0;\n    while (n > 0) {\n        s += n % 10;\n        n = n / 10;\n    }\n    printf(\"各位数字和 = %d\\n\", s);\n    return 0;\n}",
-      "target": [
-        "各位数字和 = 8"
-      ],
-      "hint": "循环体里两行：<code>s += n % 10;</code> 和 <code>n = n / 10;</code>。"
-    },
-    {
-      "id": "gh_do_1",
-      "chap": 2,
-      "name": "先端上去再说",
-      "icon": "🥟",
-      "tag": "do-while",
-      "xp": 152,
-      "coin": 12,
-      "brief": "后厨规矩：最少也得端一盘。第 1 盘 1 个饺子，第 2 盘 2 个……第 n 盘 n 个，累计 <b>超过 30 个</b> 客人才够吃。用 <code>do-while</code> 先端一盘再判断，问最少要端几盘？输出 <b>最少端 8 盘</b>。",
-      "teach": "<h4>do-while —— 至少做一次</h4><p>有的规矩是「先做一遍，再看要不要接着做」。<code>do-while</code> 把条件写在最后面，循环体至少会执行一次。</p><div class=\"newsnip\">int n = 0, s = 0;\ndo {\n    n++;              // 再端一盘\n    s += n;           // 这盘有 n 个\n} while (s &lt;= 10);    // 还不够就继续\nprintf(\"%d\\n\", n);   // 5</div><ul><li>先做一遍大括号里的内容，再检查后面的条件</li><li><code>while (...)</code> 后面必须有分号 <code>;</code></li><li>和 <code>while</code> 的区别：条件一开始就不成立，<code>do-while</code> 也照样做一次</li></ul>",
-      "demo": "#include <stdio.h>\n\nint main() {\n    int n = 0, s = 0;\n    do {\n        n++;\n        s += n;\n    } while (s <= 10);\n    printf(\"示例：超过 10 个要 %d 盘\\n\", n);\n    return 0;\n}",
-      "notes": [
-        "<code>n</code> 是端了几盘，<code>s</code> 是累计几个饺子，都从 0 开始。",
-        "每转一遍：<code>n++;</code> 多端一盘，<code>s += n;</code> 把这一盘的 n 个加进总数。",
-        "<code>} while (s &lt;= 30);</code>：累计还没超过 30 就再端一盘；注意最后的分号。",
-        "示例的 10 个要 5 盘（1+2+3+4+5=15）；你的 30 个要端到第 8 盘才超过。"
-      ],
-      "starter": "#include <stdio.h>\n\nint main() {\n    int n = 0, s = 0;\n    do {\n        // 端一盘、累加\n\n    } while (s <= 30);\n    printf(\"最少端 %d 盘\\n\", n);\n    return 0;\n}",
-      "solution": "#include <stdio.h>\n\nint main() {\n    int n = 0, s = 0;\n    do {\n        n++;\n        s += n;\n    } while (s <= 30);\n    printf(\"最少端 %d 盘\\n\", n);\n    return 0;\n}",
-      "target": [
-        "最少端 8 盘"
-      ],
-      "hint": "do 的大括号里写 <code>n++; s += n;</code>，判断写 <code>while (s &lt;= 30);</code>。"
-    },
-    {
-      "id": "gh_cont_1",
-      "chap": 2,
-      "name": "不要三的倍数",
-      "icon": "🚫",
-      "tag": "continue",
-      "xp": 158,
-      "coin": 13,
-      "brief": "从 1 数到 30，遇到 <b>3 的倍数</b>就跳过（用 <code>continue</code>），把剩下的数全部加起来。输出 <b>总和 = 300</b>。",
-      "teach": "<h4>continue —— 跳过这一轮</h4><p><code>continue</code> 的意思是「这一次不算了，直接去下一轮」。它不会结束整个循环，只是跳过本轮剩下的语句。</p><div class=\"newsnip\">int s = 0;\nfor (int i = 1; i &lt;= 10; i++) {\n    if (i % 2 == 0) continue;  // 偶数跳过\n    s += i;                    // 只加 1 3 5 7 9\n}\nprintf(\"%d\\n\", s);   // 25</div><ul><li><code>i % 3 == 0</code> 就是 3 的倍数</li><li><code>continue</code> 立刻跳到下一轮（<code>i++</code> 继续走）</li><li>对比：<code>break</code> 是直接离开整个循环</li></ul>",
-      "demo": "#include <stdio.h>\n\nint main() {\n    int s = 0;\n    for (int i = 1; i <= 10; i++) {\n        if (i % 2 == 0) continue;\n        s += i;\n    }\n    printf(\"示例：1~10 里奇数的和 = %d\\n\", s);\n    return 0;\n}",
-      "notes": [
-        "示例是「跳过偶数」，加上 1+3+5+7+9 = 25；你的题目是「跳过 3 的倍数」。",
-        "<code>if (i % 3 == 0) continue;</code> 放在累加的前面，倍数就直接跳走了。",
-        "不是倍数才会走到 <code>s += i;</code> 这一行。",
-        "循环到 30 为止：<code>for (int i = 1; i &lt;= 30; i++)</code>。"
-      ],
-      "starter": "#include <stdio.h>\n\nint main() {\n    int s = 0;\n    for (int i = 1; i <= 30; i++) {\n        // 3 的倍数用 continue 跳过\n\n        s += i;\n    }\n    printf(\"总和 = %d\\n\", s);\n    return 0;\n}",
-      "solution": "#include <stdio.h>\n\nint main() {\n    int s = 0;\n    for (int i = 1; i <= 30; i++) {\n        if (i % 3 == 0) continue;\n        s += i;\n    }\n    printf(\"总和 = %d\\n\", s);\n    return 0;\n}",
-      "target": [
-        "总和 = 300"
-      ],
-      "hint": "在注释的地方补一行：<code>if (i % 3 == 0) continue;</code>。"
-    },
-    {
-      "id": "gh_break_1",
-      "chap": 2,
-      "name": "找到第一个就停",
-      "icon": "🔑",
-      "tag": "for + break",
-      "xp": 164,
-      "coin": 14,
-      "brief": "掌柜的口令是「<b>第一个各位数字加起来等于 10 的两位数</b>」。从 10 开始往上找，找到就停下来（<code>break</code>）。输出 <b>口令是 19</b>。",
-      "teach": "<h4>break —— 找到就走</h4><p>在循环里已经找到答案了，就别再傻傻地往后数——<code>break</code> 会立刻结束整个循环。</p><div class=\"newsnip\">int ans = 0;\nfor (int i = 10; i &lt;= 99; i++) {\n    if (i / 10 + i % 10 == 10) {\n        ans = i;\n        break;      // 找到就停\n    }\n}\nprintf(\"%d\\n\", ans);   // 19</div><ul><li>两位数里，<code>i / 10</code> 是十位，<code>i % 10</code> 是个位</li><li><code>break</code> 一执行，循环立刻结束，后面的 i 不再看</li><li>没有 <code>break</code> 的话，<code>ans</code> 会被后面符合条件的数覆盖掉</li></ul>",
-      "demo": "#include <stdio.h>\n\nint main() {\n    int ans = 0;\n    for (int i = 10; i <= 99; i++) {\n        if (i / 10 + i % 10 == 3) {\n            ans = i;\n            break;\n        }\n    }\n    printf(\"示例：第一个各位和是 3 的两位数 = %d\\n\", ans);\n    return 0;\n}",
-      "notes": [
-        "示例在找「各位数字加起来等于 3」：10（1）、11（2）、12（3）→ 停在 12。",
-        "你的条件是 <code>i / 10 + i % 10 == 10</code>：十位加个位。",
-        "从 10 走到 99：<code>for (int i = 10; i &lt;= 99; i++)</code>。",
-        "找到符合的就把 i 记下来，然后 <code>break;</code> 停下。"
-      ],
-      "starter": "#include <stdio.h>\n\nint main() {\n    int ans = 0;\n    for (int i = 10; i <= 99; i++) {\n        // 十位 + 个位 等于 10 就记下并 break\n\n    }\n    printf(\"口令是 %d\\n\", ans);\n    return 0;\n}",
-      "solution": "#include <stdio.h>\n\nint main() {\n    int ans = 0;\n    for (int i = 10; i <= 99; i++) {\n        if (i / 10 + i % 10 == 10) {\n            ans = i;\n            break;\n        }\n    }\n    printf(\"口令是 %d\\n\", ans);\n    return 0;\n}",
-      "target": [
-        "口令是 19"
-      ],
-      "hint": "循环里写：<code>if (i / 10 + i % 10 == 10) { ans = i; break; }</code>。"
-    },
-    {
-      "id": "gh_dbl_1",
-      "chap": 3,
-      "name": "半勺盐的汤",
-      "icon": "🧂",
-      "tag": "double 与 %.1f",
-      "xp": 170,
-      "coin": 14,
-      "brief": "一锅汤要放 <b>0.5</b> 勺盐，今天一共煲了 <b>5</b> 锅。用 <code>double</code> 算出总共放了几勺盐，保留一位小数输出：<b>一共 2.5 勺</b>。",
-      "teach": "<h4>带小数点的数：double</h4><p><code>int</code> 只能装整数，<code>0.5</code> 写进 int 会被砍成 0。带小数的数要用 <code>double</code> 来装，打印时用 <code>%f</code>。</p><div class=\"newsnip\">double x = 0.5;\ndouble total = x * 3;        // 1.5\nprintf(\"%.1f\\n\", total);     // 1.5\nint bad = 0.5;               // 错：会被砍成 0</div><ul><li>声明小数用 <code>double</code>，别用 <code>int</code></li><li><code>%f</code> 专管小数打印；<code>%.1f</code> 是保留 1 位小数</li><li>0.5 * 5 = 2.5，<code>%.1f</code> 正好打出 2.5</li></ul>",
-      "demo": "#include <stdio.h>\n\nint main() {\n    double x = 1.5;\n    double total = x * 2;\n    printf(\"示例：一共 %.1f 勺\\n\", total);\n    return 0;\n}",
-      "notes": [
-        "<code>double x = 0.5;</code> 一锅放 0.5 勺盐，注意类型是 double。",
-        "<code>double total = x * 5;</code> 5 锅就是乘 5，结果是 2.5。",
-        "<code>printf(\"一共 %.1f 勺\\n\", total);</code>：<code>%.1f</code> 会保留一位小数。"
-      ],
-      "starter": "#include <stdio.h>\n\nint main() {\n    double x = 0.5;\n    // 5 锅一共多少勺？\n    double total = 0;\n\n    printf(\"一共 %.1f 勺\\n\", total);\n    return 0;\n}",
-      "solution": "#include <stdio.h>\n\nint main() {\n    double x = 0.5;\n    double total = x * 5;\n    printf(\"一共 %.1f 勺\\n\", total);\n    return 0;\n}",
-      "target": [
-        "一共 2.5 勺"
-      ],
-      "hint": "把 <code>double total = 0;</code> 改成 <code>double total = x * 5;</code>。"
-    },
-    {
-      "id": "gh_dbl_2",
-      "chap": 3,
-      "name": "八杯饮料的平均价",
-      "icon": "🥤",
-      "tag": "小数除法",
-      "xp": 176,
-      "coin": 15,
-      "brief": "四杯饮料一共卖了 <b>44</b> 元。求平均每杯多少钱？注意要写成 <code>44.0 / 4</code>——两个 int 相除会把小数砍掉。输出 <b>平均 11.0 元</b>。",
-      "teach": "<h4>整数相除会丢小数</h4><p>在 C 里，两个整数相除，结果还是整数（小数部分直接被扔掉）。想要小数，就要让算式里至少有一个数是小数。</p><div class=\"newsnip\">int a = 7 / 2;            // 3，不是 3.5\ndouble b = 7.0 / 2;       // 3.5\ndouble avg = 44.0 / 4;    // 11.0\nprintf(\"%.1f\\n\", avg);    // 11.0</div><ul><li>int 除以 int，结果还是 int：<code>44 / 4 = 11</code> 没问题，但 <code>11 / 2</code> 会变成 5</li><li>写 <code>44.0 / 4</code>，44.0 是 double，整个除法就按小数算</li><li>用 <code>double</code> 接结果，再用 <code>%.1f</code> 打印</li></ul>",
-      "demo": "#include <stdio.h>\n\nint main() {\n    int bad = 9 / 2;\n    double good = 9.0 / 2;\n    printf(\"示例：9/2 = %d，9.0/2 = %.1f\\n\", bad, good);\n    return 0;\n}",
-      "notes": [
-        "第一行对比：<code>9 / 2</code> 得 3，<code>9.0 / 2</code> 得 4.5——差别就在那个 <code>.0</code>。",
-        "你的题目：<code>double avg = 44.0 / 4;</code>。",
-        "<code>printf(\"平均 %.1f 元\\n\", avg);</code> 保留一位小数，会打出 11.0。"
-      ],
-      "starter": "#include <stdio.h>\n\nint main() {\n    // 把 44.0 / 4 算出来，用 double 接住\n    double avg = 0;\n\n    printf(\"平均 %.1f 元\\n\", avg);\n    return 0;\n}",
-      "solution": "#include <stdio.h>\n\nint main() {\n    double avg = 44.0 / 4;\n    printf(\"平均 %.1f 元\\n\", avg);\n    return 0;\n}",
-      "target": [
-        "平均 11.0 元"
-      ],
-      "hint": "写 <code>double avg = 44.0 / 4;</code>，别忘了 <code>.0</code>。"
-    },
-    {
-      "id": "gh_dbl_3",
-      "chap": 3,
-      "name": "打八折的蛋糕",
-      "icon": "🍰",
-      "tag": "double 计算",
-      "xp": 182,
-      "coin": 15,
-      "brief": "一只奶油蛋糕原价 <b>42.5</b> 元，晚上打八折（乘以 0.8）。输出折后价，保留两位小数：<b>折后 34.00 元</b>。",
-      "teach": "<h4>打折就是乘以小数</h4><p>八折 = 原价的 80% = 原价 × 0.8；八五折 = ×0.85；九折 = ×0.9。价钱带小数，所以用 <code>double</code>；<code>%.2f</code> 固定打印两位小数。</p><div class=\"newsnip\">double p = 42.5;\ndouble pay = p * 0.8;        // 34.0\nprintf(\"%.2f\\n\", pay);      // 34.00</div><ul><li>折扣换成小数：八折是 <code>0.8</code></li><li><code>%.2f</code> 一定会打两位，34 会显示成 <code>34.00</code></li><li>钱记得用 <code>double</code>，用 int 会把 42.5 砍成 42</li></ul>",
-      "demo": "#include <stdio.h>\n\nint main() {\n    double p = 10.0;\n    printf(\"示例：10 元打九折是 %.2f 元\\n\", p * 0.9);\n    return 0;\n}",
-      "notes": [
-        "<code>double p = 42.5;</code> 原价。",
-        "<code>double pay = p * 0.8;</code> 八折就是乘 0.8，得 34.0。",
-        "<code>printf(\"折后 %.2f 元\\n\", pay);</code> 的 <code>%.2f</code> 把 34.0 打成 34.00。"
-      ],
-      "starter": "#include <stdio.h>\n\nint main() {\n    double p = 42.5;\n    double pay = 0;\n    // 八折：原价乘 0.8\n\n    printf(\"折后 %.2f 元\\n\", pay);\n    return 0;\n}",
-      "solution": "#include <stdio.h>\n\nint main() {\n    double p = 42.5;\n    double pay = p * 0.8;\n    printf(\"折后 %.2f 元\\n\", pay);\n    return 0;\n}",
-      "target": [
-        "折后 34.00 元"
-      ],
-      "hint": "把 <code>double pay = 0;</code> 写成 <code>double pay = p * 0.8;</code>。"
-    },
-    {
-      "id": "gh_dbl_4",
-      "chap": 3,
-      "name": "体温换华氏",
-      "icon": "🌡️",
-      "tag": "公式与精度",
-      "xp": 190,
-      "coin": 16,
-      "brief": "客人有点发烧，体温 <b>37</b>℃。华氏度公式：<b>F = C × 9 / 5 + 32</b>。用 double 算出来，输出 <b>37.0℃ = 98.6℉</b>。",
-      "teach": "<h4>公式里有除法时，先想想会不会被砍</h4><p>如果写 <code>9 / 5</code>，两个 int 相除得 1，整个公式就错了。这里 <code>c</code> 是 double，<code>c * 9 / 5</code> 从左往右算，先乘出小数再除，所以没问题。</p><div class=\"newsnip\">double c = 37;\ndouble f = c * 9 / 5 + 32;   // 333.0 / 5 + 32\nprintf(\"%.1f\\n\", f);         // 98.6</div><ul><li>从左往右：先 <code>c * 9</code> 得到 333.0，再 <code>/ 5</code> 得 66.6</li><li>然后 <code>+ 32</code> 得 98.6</li><li>两个数都用 <code>%.1f</code> 打印，中间用 <code>℃ = </code> 和 <code>℉</code> 连起来</li></ul>",
-      "demo": "#include <stdio.h>\n\nint main() {\n    double c = 20;\n    double f = c * 9 / 5 + 32;\n    printf(\"示例：%.1f℃ = %.1f℉\\n\", c, f);\n    return 0;\n}",
-      "notes": [
-        "<code>double c = 37;</code> 摄氏温度，用 double 装，后面的算式就都是小数运算。",
-        "<code>double f = c * 9 / 5 + 32;</code> 严格照公式从左往右写：先乘 9，再除 5，最后加 32。",
-        "<code>printf(\"%.1f℃ = %.1f℉\\n\", c, f);</code> 两个 <code>%.1f</code> 分别对应 c 和 f。"
-      ],
-      "starter": "#include <stdio.h>\n\nint main() {\n    double c = 37;\n    double f = 0;\n    // 按公式 F = C * 9 / 5 + 32 计算\n\n    printf(\"%.1f℃ = %.1f℉\\n\", c, f);\n    return 0;\n}",
-      "solution": "#include <stdio.h>\n\nint main() {\n    double c = 37;\n    double f = c * 9 / 5 + 32;\n    printf(\"%.1f℃ = %.1f℉\\n\", c, f);\n    return 0;\n}",
-      "target": [
-        "37.0℃ = 98.6℉"
-      ],
-      "hint": "写 <code>double f = c * 9 / 5 + 32;</code>，顺着乘法再除法就不会被砍。"
-    },
-    {
-      "id": "gh_rec_1",
-      "chap": 4,
-      "name": "年糕喊自己 · 阶乘",
-      "icon": "🍡",
-      "tag": "递归入门",
-      "xp": 196,
-      "coin": 17,
-      "brief": "蒸 5 层年糕，每层要摆 1~5 块，一共 1×2×3×4×5 块。用递归函数 <code>fact(n)</code> 算 5 的阶乘，输出 <b>5! = 120</b>。",
-      "teach": "<h4>递归：函数自己喊自己</h4><p>5! = 5 × 4!，4! = 4 × 3!……一直喊到 1! 为止。把「求 n 的阶乘」写成函数，在函数里再调用它自己去求 n-1。</p><div class=\"newsnip\">int fact(int n) {\n    if (n &lt;= 1) return 1;      // 出口：1! = 1\n    return n * fact(n - 1);    // 喊 n-1 的阶乘，再乘 n\n}\nprintf(\"%d\\n\", fact(5));       // 120</div><ul><li>递归必须有一个「不再往下喊」的出口：<code>if (n &lt;= 1) return 1;</code></li><li>每一层都用更小的 n 去喊自己，越来越靠近出口</li><li>没有出口就会一直喊下去，程序崩掉</li></ul>",
-      "demo": "#include <stdio.h>\n\nint fact(int n) {\n    if (n <= 1) return 1;\n    return n * fact(n - 1);\n}\n\nint main() {\n    printf(\"示例：4! = %d\\n\", fact(4));\n    return 0;\n}",
-      "notes": [
-        "<code>if (n &lt;= 1) return 1;</code> 是出口：1! 和 0! 都是 1，喊到这里就停。",
-        "<code>return n * fact(n - 1);</code> 把 5! 拆成 5 × 4!，4! 又拆成 4 × 3!……直到 1。",
-        "示例算了 4! = 24；你的题目调用 <code>fact(5)</code>，在 <code>main</code> 里把 4 改成 5 就行。"
-      ],
-      "starter": "#include <stdio.h>\n\n// 求 n 的阶乘\nint fact(int n) {\n    // 出口：n <= 1 时返回 1\n    // 否则返回 n * fact(n - 1)\n\n}\n\nint main() {\n    printf(\"5! = %d\\n\", fact(5));\n    return 0;\n}",
-      "solution": "#include <stdio.h>\n\n// 求 n 的阶乘\nint fact(int n) {\n    if (n <= 1) return 1;\n    return n * fact(n - 1);\n}\n\nint main() {\n    printf(\"5! = %d\\n\", fact(5));\n    return 0;\n}",
-      "target": [
-        "5! = 120"
-      ],
-      "hint": "<code>fact</code> 里两行：<code>if (n &lt;= 1) return 1;</code> 和 <code>return n * fact(n - 1);</code>。"
-    },
-    {
-      "id": "gh_rec_2",
-      "chap": 4,
-      "name": "数兔子",
-      "icon": "🐇",
-      "tag": "递归 · 斐波那契",
-      "xp": 204,
-      "coin": 18,
-      "brief": "第 1 个月 1 对兔子，第 2 个月 1 对，之后每个月都等于前两个月之和。第 <b>10</b> 个月有多少对？用递归 <code>fib(n)</code> 算，输出 <b>第 10 个月有 55 对</b>。",
-      "teach": "<h4>两个出口的递归</h4><p>斐波那契数列：1, 1, 2, 3, 5, 8, 13……从第三项开始，每一项都等于前两项之和。递归写法就是把「第 n 项」拆成「第 n-1 项 + 第 n-2 项」。</p><div class=\"newsnip\">int fib(int n) {\n    if (n &lt;= 2) return 1;             // 出口：前两个月都是 1\n    return fib(n - 1) + fib(n - 2);   // 前两个月加起来\n}\nprintf(\"%d\\n\", fib(6));   // 8</div><ul><li>前两项都是 1，所以出口用 <code>n &lt;= 2</code> 一次盖住两种情况</li><li>每层拆成两个更小的子问题：n-1 和 n-2</li><li>递归会重复算很多次，n 大了会变慢——所以它不是最好的写法，但最容易看懂</li></ul>",
-      "demo": "#include <stdio.h>\n\nint fib(int n) {\n    if (n <= 2) return 1;\n    return fib(n - 1) + fib(n - 2);\n}\n\nint main() {\n    printf(\"示例：第 6 个月有 %d 对\\n\", fib(6));\n    return 0;\n}",
-      "notes": [
-        "<code>if (n &lt;= 2) return 1;</code>：第 1、第 2 个月都是 1 对，喊到这里就停。",
-        "<code>return fib(n - 1) + fib(n - 2);</code>：这个月 = 上个月 + 上上个月。",
-        "验证一下：fib(5)=5，fib(6)=8，fib(7)=13……一路算到 fib(10)。",
-        "题目调用 <code>fib(10)</code>，打印 <code>第 10 个月有 %d 对</code>。"
-      ],
-      "starter": "#include <stdio.h>\n\nint fib(int n) {\n    // 前两个月返回 1\n    // 否则返回 fib(n-1) + fib(n-2)\n\n}\n\nint main() {\n    printf(\"第 10 个月有 %d 对\\n\", fib(10));\n    return 0;\n}",
-      "solution": "#include <stdio.h>\n\nint fib(int n) {\n    if (n <= 2) return 1;\n    return fib(n - 1) + fib(n - 2);\n}\n\nint main() {\n    printf(\"第 10 个月有 %d 对\\n\", fib(10));\n    return 0;\n}",
-      "target": [
-        "第 10 个月有 55 对"
-      ],
-      "hint": "<code>if (n &lt;= 2) return 1;</code> 然后 <code>return fib(n - 1) + fib(n - 2);</code>。"
-    },
-    {
-      "id": "gh_rec_3",
-      "chap": 4,
-      "name": "拆数字，也能递归",
-      "icon": "🧮",
-      "tag": "递归 · 数字和",
-      "xp": 212,
-      "coin": 19,
-      "brief": "2024 各位相加是 2+0+2+4 = 8。用递归写 <code>digitSum(n)</code>：<code>digitSum(n) = n % 10 + digitSum(n / 10)</code>，出口是 <code>n == 0</code> 返回 0。输出 <b>2024 的数字和 = 8</b>。",
-      "teach": "<h4>把 while 拆位改写成递归</h4><p>之前用 while 一位一位拆（<code>n % 10</code> 和 <code>n / 10</code>）。同样的思路写成递归：当前这一位 + 剩下的数位之和。</p><div class=\"newsnip\">int digitSum(int n) {\n    if (n == 0) return 0;             // 拆完了\n    return n % 10 + digitSum(n / 10); // 个位 + 剩下的\n}\nprintf(\"%d\\n\", digitSum(1234));       // 10</div><ul><li><code>n % 10</code> 拿出个位，<code>n / 10</code> 是剩下的数</li><li>每次 n 都变小，最后一定回到 0 这个出口</li><li>出口返回 0，不会影响加法的结果</li></ul>",
+      "name": "番外加餐 · 指针点名",
+      "icon": "🔁",
+      "tag": "递归缩规模",
+      "brief": "这次用递归算 <b>8186</b> 的各位数字和：个位 + 剩下那几位的数字和。输出 <b>8186 的数字和 = 23</b>。",
+      "teach": "<h4>规模变小一点再喊自己</h4><p><code>n % 10</code> 是个位，<code>n / 10</code> 是去掉个位后剩下的数——它比 n 小，可以交给递归。</p><div class=\"newsnip\">int digitSum(int n) {\n    if (n == 0) return 0;             // 拆完了\n    return n % 10 + digitSum(n / 10); // 个位 + 剩下的\n}\nprintf(\"%d\\n\", digitSum(1234));       // 10</div><ul><li>出口：n 变成 0 时返回 0</li><li>每次递归 n 都除以 10，一定会到达 0</li></ul>",
       "demo": "#include <stdio.h>\n\nint digitSum(int n) {\n    if (n == 0) return 0;\n    return n % 10 + digitSum(n / 10);\n}\n\nint main() {\n    printf(\"示例：1234 的数字和 = %d\\n\", digitSum(1234));\n    return 0;\n}",
       "notes": [
-        "示例算 1234：4 + digitSum(123) → 4 + 3 + digitSum(12) → …… → 10。",
-        "<code>digitSum(2024)</code> 会依次拆出 4、2、0、2。",
-        "出口 <code>if (n == 0) return 0;</code> 是必须的，不然会无限往下拆。",
-        "main 里已经写好了调用，你只需要把函数体补完整。"
+        "<code>if (n == 0) return 0;</code> 是出口。",
+        "递归那一行：<code>return n % 10 + digitSum(n / 10);</code>。",
+        "示例 1234 得 10；你的 8186 自己跑。"
       ],
-      "starter": "#include <stdio.h>\n\nint digitSum(int n) {\n    // 出口：n == 0 返回 0\n    // 否则返回 n % 10 + digitSum(n / 10)\n\n}\n\nint main() {\n    printf(\"2024 的数字和 = %d\\n\", digitSum(2024));\n    return 0;\n}",
-      "solution": "#include <stdio.h>\n\nint digitSum(int n) {\n    if (n == 0) return 0;\n    return n % 10 + digitSum(n / 10);\n}\n\nint main() {\n    printf(\"2024 的数字和 = %d\\n\", digitSum(2024));\n    return 0;\n}",
+      "starter": "#include <stdio.h>\n\nint digitSum(int n) {\n    if (n == 0) return 0;\n    // 个位 + 剩下几位的数字和\n    return 0;\n}\n\nint main() {\n    printf(\"8186 的数字和 = %d\\n\", digitSum(8186));\n    return 0;\n}",
+      "solution": "#include <stdio.h>\n\nint digitSum(int n) {\n    if (n == 0) return 0;\n    return n % 10 + digitSum(n / 10);\n}\n\nint main() {\n    printf(\"8186 的数字和 = %d\\n\", digitSum(8186));\n    return 0;\n}",
       "target": [
-        "2024 的数字和 = 8"
+        "8186 的数字和 = 23"
       ],
-      "hint": "函数里写：<code>if (n == 0) return 0;</code> 和 <code>return n % 10 + digitSum(n / 10);</code>。"
+      "hint": "把 <code>return 0;</code> 改成 <code>return n % 10 + digitSum(n / 10);</code>。",
+      "id": "gh_deep_5",
+      "chap": 2,
+      "boss": false,
+      "xp": 96,
+      "coin": 9
     },
     {
-      "id": "gh_rec_4",
-      "chap": 4,
-      "name": "最大公约数",
-      "icon": "🥢",
-      "tag": "递归 · 辗转相除",
-      "xp": 220,
-      "coin": 20,
-      "brief": "84 份大碗面、36 份小碗面，要平均分给尽量多的桌子——就是求 84 和 36 的<b>最大公约数</b>。用递归写 <code>gcd(a, b)</code>：<code>b == 0</code> 时返回 a，否则 <code>gcd(b, a % b)</code>。输出 <b>84 和 36 的最大公约数 = 12</b>。",
-      "teach": "<h4>辗转相除法（欧几里得算法）</h4><p>a 和 b 的公约数，等于 b 和 a÷b 余数 的公约数。把大的问题变成小的，一直变到余数是 0 为止。</p><div class=\"newsnip\">int gcd(int a, int b) {\n    if (b == 0) return a;\n    return gcd(b, a % b);\n}\nprintf(\"%d\\n\", gcd(48, 18));   // 6</div><ul><li><code>gcd(48,18)</code> → <code>gcd(18,12)</code> → <code>gcd(12,6)</code> → <code>gcd(6,0)</code> → 6</li><li>每次把 b 挪到 a 的位置，把 a % b 挪到 b 的位置</li><li>当 b 变成 0，a 就是最大公约数</li></ul>",
-      "demo": "#include <stdio.h>\n\nint gcd(int a, int b) {\n    if (b == 0) return a;\n    return gcd(b, a % b);\n}\n\nint main() {\n    printf(\"示例：48 和 18 的最大公约数 = %d\\n\", gcd(48, 18));\n    return 0;\n}",
+      "name": "番外加餐 · 字母换个装",
+      "icon": "🪞",
+      "tag": "回文判断",
+      "brief": "路牌上写着 <b>steam</b>，正着念和倒着念一样吗？用两个下标从两头向中间比，输出 <b>steam 不是回文</b>。",
+      "teach": "<h4>两头往中间比</h4><p>下标 <code>i</code> 从头、<code>j</code> 从尾，<code>s[i] != s[j]</code> 就立刻判不是；一路都比完就是回文。</p><div class=\"newsnip\">int i = 0, j = n - 1, ok = 1;\nwhile (i &lt; j) {\n    if (s[i] != s[j]) { ok = 0; break; }\n    i++; j--;\n}\nif (ok) printf(\"%s 是回文\\n\", s);\nelse printf(\"%s 不是回文\\n\", s);</div><ul><li>一旦发现不同就 <code>break</code>，不用比完</li><li><code>ok</code> 初始为 1，表示「先假设是」</li></ul>",
+      "demo": "#include <stdio.h>\n\nint main() {\n    char s[] = \"level\";\n    int n = 0, i = 0, j, ok = 1;\n    while (s[n] != '\\0') n++;\n    j = n - 1;\n    while (i < j) { if (s[i] != s[j]) { ok = 0; break; } i++; j--; }\n    printf(\"示例：%s %s回文\\n\", s, ok ? \"是\" : \"不是\");\n    return 0;\n}",
       "notes": [
-        "示例：48 和 18 → 余 12 → 18 和 12 → 余 6 → 12 和 6 → 余 0 → 答案 6。",
-        "<code>if (b == 0) return a;</code> 是出口：除数变成 0 就停，a 就是答案。",
-        "<code>return gcd(b, a % b);</code>：把「a、b」换成更小的一对「b、a%b」继续喊自己。",
-        "你的题目调用 <code>gcd(84, 36)</code>，答案是 12。"
+        "先数长度 n，再让 <code>j = n - 1</code>。",
+        "循环里不同就 <code>ok = 0; break;</code>，相同则 <code>i++; j--;</code>。",
+        "最后用 <code>ok ? \"是\" : \"不是\"</code> 拼输出，模板已经写好了。"
       ],
-      "starter": "#include <stdio.h>\n\nint gcd(int a, int b) {\n    // b 为 0 时返回 a\n    // 否则返回 gcd(b, a % b)\n\n}\n\nint main() {\n    printf(\"84 和 36 的最大公约数 = %d\\n\", gcd(84, 36));\n    return 0;\n}",
-      "solution": "#include <stdio.h>\n\nint gcd(int a, int b) {\n    if (b == 0) return a;\n    return gcd(b, a % b);\n}\n\nint main() {\n    printf(\"84 和 36 的最大公约数 = %d\\n\", gcd(84, 36));\n    return 0;\n}",
+      "starter": "#include <stdio.h>\n\nint main() {\n    char s[] = \"steam\";\n    int n = 0, i = 0, j, ok = 1;\n    while (s[n] != '\\0') n++;\n    j = n - 1;\n    // 两头往中间比，不一样就把 ok 改成 0\n\n    // TODO：补全循环后，取消下面两行的注释\n    // if (ok) printf(\"%s 是回文\\n\", s);\n    // else printf(\"%s 不是回文\\n\", s);\n    return 0;\n}",
+      "solution": "#include <stdio.h>\n\nint main() {\n    char s[] = \"steam\";\n    int n = 0, i = 0, j, ok = 1;\n    while (s[n] != '\\0') n++;\n    j = n - 1;\n    while (i < j) {\n        if (s[i] != s[j]) { ok = 0; break; }\n        i++; j--;\n    }\n    if (ok) printf(\"%s 是回文\\n\", s);\n    else printf(\"%s 不是回文\\n\", s);\n    return 0;\n}",
       "target": [
-        "84 和 36 的最大公约数 = 12"
+        "steam 不是回文"
       ],
-      "hint": "函数里两行：<code>if (b == 0) return a;</code> 和 <code>return gcd(b, a % b);</code>。"
+      "hint": "补上 <code>while (i &lt; j) { if (s[i] != s[j]) { ok = 0; break; } i++; j--; }</code>。",
+      "id": "gh_deep_6",
+      "chap": 2,
+      "boss": false,
+      "xp": 108,
+      "coin": 10
     },
     {
-      "id": "gh_arr_1",
-      "chap": 5,
-      "name": "倒着摆凳子",
-      "icon": "🪑",
-      "tag": "双指针逆序",
-      "xp": 228,
-      "coin": 20,
-      "brief": "5 张凳子编号 <b>1 2 3 4 5</b>，打烊了要倒着摆回去。用左右两个指针把数组原地逆序，输出 <b>5 4 3 2 1</b>。",
-      "teach": "<h4>左右两个指针往中间走</h4><p>要原地反转数组，不用新开一个数组：最左边和最右边交换，然后左指针 +1、右指针 -1，一直换到碰头为止。</p><div class=\"newsnip\">int l = 0, r = n - 1;\nwhile (l &lt; r) {\n    int t = a[l]; a[l] = a[r]; a[r] = t;  // 交换\n    l++;\n    r--;\n}</div><ul><li>交换三个变量：先存 <code>t = a[l]</code>，再 <code>a[l] = a[r]</code>，最后 <code>a[r] = t</code></li><li>指针碰头或交叉（<code>l &gt;= r</code>）时停止，中间那个数不用动</li><li>循环条件写 <code>l &lt; r</code> 就够了</li></ul>",
-      "demo": "#include <stdio.h>\n\nint main() {\n    int a[3] = {1, 2, 3};\n    int l = 0, r = 2;\n    while (l < r) {\n        int t = a[l]; a[l] = a[r]; a[r] = t;\n        l++; r--;\n    }\n    printf(\"示例：%d %d %d\\n\", a[0], a[1], a[2]);\n    return 0;\n}",
+      "name": "番外加餐 · 小账本的大智慧",
+      "icon": "🧮",
+      "tag": "完全背包 DP",
+      "brief": "手上有三种硬币：<b>1 元、3 元、4 元</b>，每种不限量。凑出 <b>6 元</b>最少要几枚？设 <code>f[i]</code> 为凑 i 元的最少枚数：<code>f[i] = min(f[i-1], f[i-3], f[i-4]) + 1</code>。输出 <b>最少 2 枚</b>。",
+      "teach": "<h4>从小的金额一路往上凑</h4><p>要凑 i 元，最后放进去的那枚硬币可能是 1、3 或 4，那就从 <code>i-1</code>、<code>i-3</code>、<code>i-4</code> 里挑枚数最少的方案再 +1。</p><div class=\"newsnip\">int f[50];\nf[0] = 0;\nfor (int i = 1; i &lt;= amount; i++) {\n    f[i] = f[i - 1] + 1;              // 先试 1 元\n    if (i &gt;= 3 &amp;&amp; f[i - 3] + 1 &lt; f[i]) f[i] = f[i - 3] + 1;\n    if (i &gt;= 4 &amp;&amp; f[i - 4] + 1 &lt; f[i]) f[i] = f[i - 4] + 1;\n}</div><ul><li>先给一个「肯定可行」的方案（全是 1 元），再拿别的硬币来优化</li><li><code>i &gt;= 3</code> 防止下标变负</li></ul>",
+      "demo": "#include <stdio.h>\n\nint main() {\n    int amount = 6, f[50];\n    f[0] = 0;\n    for (int i = 1; i <= amount; i++) {\n        f[i] = f[i - 1] + 1;\n        if (i >= 3 && f[i - 3] + 1 < f[i]) f[i] = f[i - 3] + 1;\n        if (i >= 4 && f[i - 4] + 1 < f[i]) f[i] = f[i - 4] + 1;\n    }\n    printf(\"示例：6 元最少 %d 枚\\n\", f[amount]);\n    return 0;\n}",
       "notes": [
-        "<code>int l = 0, r = n - 1;</code>：l 站在最左边，r 站在最右边。",
-        "交换 a[l] 和 a[r] 要用第三个变量 t，然后 l++、r-- 往中间靠。",
-        "示例 {1,2,3} 换成 {3,2,1}；你的数组是 5 个数，交换两次后中间那个 3 不用动。"
+        "示例 6 元 = 3+3，最少 2 枚。",
+        "f[0] = 0 是起点：0 元不用硬币。",
+        "每个 i 先试 1 元，再用 3 元和 4 元来优化。"
       ],
-      "starter": "#include <stdio.h>\n\nint main() {\n    int a[5] = {1, 2, 3, 4, 5};\n    int n = 5;\n    int l = 0, r = n - 1;\n    // 左右指针往中间走，交换 l 和 r 位置\n\n    for (int i = 0; i < n; i++) {\n        if (i > 0) printf(\" \");\n        printf(\"%d\", a[i]);\n    }\n    printf(\"\\n\");\n    return 0;\n}",
-      "solution": "#include <stdio.h>\n\nint main() {\n    int a[5] = {1, 2, 3, 4, 5};\n    int n = 5;\n    int l = 0, r = n - 1;\n    while (l < r) {\n        int t = a[l]; a[l] = a[r]; a[r] = t;\n        l++; r--;\n    }\n    for (int i = 0; i < n; i++) {\n        if (i > 0) printf(\" \");\n        printf(\"%d\", a[i]);\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+      "starter": "#include <stdio.h>\n\nint main() {\n    int amount = 6, f[50];\n    f[0] = 0;\n    for (int i = 1; i <= amount; i++) {\n        f[i] = f[i - 1] + 1;\n        // 再用 3 元和 4 元优化\n\n    }\n    printf(\"最少 %d 枚\\n\", f[amount]);\n    return 0;\n}",
+      "solution": "#include <stdio.h>\n\nint main() {\n    int amount = 6, f[50];\n    f[0] = 0;\n    for (int i = 1; i <= amount; i++) {\n        f[i] = f[i - 1] + 1;\n        if (i >= 3 && f[i - 3] + 1 < f[i]) f[i] = f[i - 3] + 1;\n        if (i >= 4 && f[i - 4] + 1 < f[i]) f[i] = f[i - 4] + 1;\n    }\n    printf(\"最少 %d 枚\\n\", f[amount]);\n    return 0;\n}",
       "target": [
-        "5 4 3 2 1"
+        "最少 2 枚"
       ],
-      "hint": "在注释处补上：<code>while (l &lt; r) { int t = a[l]; a[l] = a[r]; a[r] = t; l++; r--; }</code>。"
+      "hint": "补两行：<code>if (i &gt;= 3 &amp;&amp; f[i - 3] + 1 &lt; f[i]) f[i] = f[i - 3] + 1;</code> 和 <code>if (i &gt;= 4 &amp;&amp; f[i - 4] + 1 &lt; f[i]) f[i] = f[i - 4] + 1;</code>。",
+      "id": "gh_deep_7",
+      "chap": 3,
+      "boss": false,
+      "xp": 120,
+      "coin": 11
     },
     {
-      "id": "gh_arr_2",
-      "chap": 5,
-      "name": "排队上菜",
-      "icon": "🍜",
-      "tag": "冒泡排序",
-      "xp": 236,
-      "coin": 21,
-      "brief": "六桌客人的点单号是 <b>5 2 9 1 7 3</b>，按从小到大的顺序排好后出餐。用冒泡排序，输出 <b>1 2 3 5 7 9</b>。",
-      "teach": "<h4>冒泡排序：相邻两个比大小</h4><p>从头到尾把相邻两桌比一比，左边的比右边大就交换。这样每走完一轮，最大的那个就「冒」到了最后面。</p><div class=\"newsnip\">for (int i = 0; i &lt; n - 1; i++)          // 一共 n-1 轮\n    for (int j = 0; j &lt; n - 1 - i; j++)    // 每轮少看最后一个\n        if (a[j] &gt; a[j + 1]) {\n            int t = a[j]; a[j] = a[j + 1]; a[j + 1] = t;\n        }</div><ul><li>外层 <code>i</code> 数轮数：n 个数最多 n-1 轮</li><li>内层 <code>j</code> 只走到 <code>n-1-i</code>，因为后面 i 个已经排好了</li><li><code>a[j] &gt; a[j + 1]</code> 就把两个交换，小的往前</li></ul>",
-      "demo": "#include <stdio.h>\n\nint main() {\n    int a[3] = {3, 1, 2};\n    int n = 3;\n    for (int i = 0; i < n - 1; i++)\n        for (int j = 0; j < n - 1 - i; j++)\n            if (a[j] > a[j + 1]) { int t = a[j]; a[j] = a[j + 1]; a[j + 1] = t; }\n    printf(\"示例：%d %d %d\\n\", a[0], a[1], a[2]);\n    return 0;\n}",
+      "name": "番外加餐 · 打烊前的压轴",
+      "icon": "📈",
+      "tag": "LIS 动规",
+      "brief": "这排价目是 <b>23 21 14 1 20 9</b>。挑出不改变顺序、<b>严格递增</b>的一队（下标可以不连续），最多能挑几个？设 <code>dp[i]</code> 为以 a[i] 结尾的递增队最大长度。输出 <b>最长递增子序列长度 = 2</b>。",
+      "teach": "<h4>以我结尾，前面谁能接上？</h4><p><code>dp[i]</code> 先设成 1（只选自己）。看前面每个 j：如果 <code>a[j] &lt; a[i]</code>，就能接在 j 后面，长度是 <code>dp[j] + 1</code>。</p><div class=\"newsnip\">for (int i = 0; i &lt; n; i++) {\n    dp[i] = 1;\n    for (int j = 0; j &lt; i; j++)\n        if (a[j] &lt; a[i] &amp;&amp; dp[j] + 1 &gt; dp[i])\n            dp[i] = dp[j] + 1;\n}\n// 答案 = dp 里的最大值</div><ul><li>严格递增：是 <code>&lt;</code>，不是 <code>&lt;=</code></li><li>答案不一定是 dp[n-1]，要扫一遍取最大</li></ul>",
+      "demo": "#include <stdio.h>\n\nint main() {\n    int a[5] = {3, 1, 4, 2, 5};\n    int n = 5, dp[20], L = 1;\n    for (int i = 0; i < n; i++) {\n        dp[i] = 1;\n        for (int j = 0; j < i; j++) if (a[j] < a[i] && dp[j] + 1 > dp[i]) dp[i] = dp[j] + 1;\n        if (dp[i] > L) L = dp[i];\n    }\n    printf(\"示例：最长递增子序列长度 = %d\\n\", L);\n    return 0;\n}",
       "notes": [
-        "示例排 {3,1,2}：第 1 轮把 3 冒到最后，第 2 轮把 2 放好，得 1 2 3。",
-        "两层 for 都要写：外层控制轮数 <code>i &lt; n - 1</code>，内层 <code>j &lt; n - 1 - i</code>。",
-        "<code>if (a[j] &gt; a[j + 1])</code> 就交换——三行交换代码别写错。",
-        "排完按 0~n-1 打印，数之间加空格（模板里已经写好打印了）。"
+        "示例 3 1 4 2 5：选 1 2 5 或 3 4 5，长度 3。",
+        "dp[i] 先设 1，再让前面的 j 来「接龙」。",
+        "最后扫一遍 <code>if (dp[i] &gt; L) L = dp[i];</code> 得答案。"
       ],
-      "starter": "#include <stdio.h>\n\nint main() {\n    int a[6] = {5, 2, 9, 1, 7, 3};\n    int n = 6;\n    // 冒泡排序：两层 for + 交换\n\n    for (int i = 0; i < n; i++) {\n        if (i > 0) printf(\" \");\n        printf(\"%d\", a[i]);\n    }\n    printf(\"\\n\");\n    return 0;\n}",
-      "solution": "#include <stdio.h>\n\nint main() {\n    int a[6] = {5, 2, 9, 1, 7, 3};\n    int n = 6;\n    for (int i = 0; i < n - 1; i++) {\n        for (int j = 0; j < n - 1 - i; j++) {\n            if (a[j] > a[j + 1]) {\n                int t = a[j];\n                a[j] = a[j + 1];\n                a[j + 1] = t;\n            }\n        }\n    }\n    for (int i = 0; i < n; i++) {\n        if (i > 0) printf(\" \");\n        printf(\"%d\", a[i]);\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+      "starter": "#include <stdio.h>\n\nint main() {\n    int a[6] = {23, 21, 14, 1, 20, 9};\n    int n = 6, dp[20], L = 1;\n    for (int i = 0; i < n; i++) {\n        dp[i] = 1;\n        // 前面的 j 比 a[i] 小就能接上\n\n        if (dp[i] > L) L = dp[i];\n    }\n    printf(\"最长递增子序列长度 = %d\\n\", L);\n    return 0;\n}",
+      "solution": "#include <stdio.h>\n\nint main() {\n    int a[6] = {23, 21, 14, 1, 20, 9};\n    int n = 6, dp[20], L = 1;\n    for (int i = 0; i < n; i++) {\n        dp[i] = 1;\n        for (int j = 0; j < i; j++) {\n            if (a[j] < a[i] && dp[j] + 1 > dp[i]) dp[i] = dp[j] + 1;\n        }\n        if (dp[i] > L) L = dp[i];\n    }\n    printf(\"最长递增子序列长度 = %d\\n\", L);\n    return 0;\n}",
       "target": [
-        "1 2 3 5 7 9"
+        "最长递增子序列长度 = 2"
       ],
-      "hint": "两层循环：<code>for (int i = 0; i &lt; n - 1; i++) for (int j = 0; j &lt; n - 1 - i; j++) if (a[j] &gt; a[j + 1]) { 交换 }</code>。"
-    },
-    {
-      "id": "gh_arr_3",
-      "chap": 5,
-      "name": "翻到第几页",
-      "icon": "📖",
-      "tag": "二分查找",
-      "xp": 244,
-      "coin": 22,
-      "brief": "菜单价格已经排好序：<b>2 4 6 8 10 12 14</b>。客人点了 10 元的菜，用二分查找看它在第几位（从 0 开始数），输出 <b>10 元在第 4 位</b>。",
-      "teach": "<h4>二分查找：每次砍掉一半</h4><p>排好序的数组不用从头翻。先看中间那个：比它小就往右半边走，比它大就往左半边找，每次排除一半，几步就找到。</p><div class=\"newsnip\">int lo = 0, hi = n - 1, ans = -1;\nwhile (lo &lt;= hi) {\n    int mid = (lo + hi) / 2;\n    if (a[mid] == x) { ans = mid; break; }\n    else if (a[mid] &lt; x) lo = mid + 1;   // 往右\n    else hi = mid - 1;                  // 往左\n}</div><ul><li>前提：数组必须已经排好序</li><li>中间的数小了说明目标在右边：<code>lo = mid + 1</code>；大了就往左：<code>hi = mid - 1</code></li><li><code>lo &lt;= hi</code> 的等号不能丢，否则只剩一个数时会漏掉</li></ul>",
-      "demo": "#include <stdio.h>\n\nint main() {\n    int a[5] = {1, 3, 5, 7, 9};\n    int x = 7, n = 5;\n    int lo = 0, hi = n - 1, ans = -1;\n    while (lo <= hi) {\n        int mid = (lo + hi) / 2;\n        if (a[mid] == x) { ans = mid; break; }\n        else if (a[mid] < x) lo = mid + 1;\n        else hi = mid - 1;\n    }\n    printf(\"示例：7 在第 %d 位\\n\", ans);\n    return 0;\n}",
-      "notes": [
-        "示例在 {1,3,5,7,9} 里找 7：mid=2 是 5 → 往右；mid=3 是 7 → 找到，返回 3。",
-        "<code>int mid = (lo + hi) / 2;</code> 是中间位置（整数除法自动取整）。",
-        "<code>a[mid] &lt; x</code> 就把左边界挪到 <code>mid + 1</code>，反之把右边界挪到 <code>mid - 1</code>。",
-        "你的数组是 {2,4,6,8,10,12,14}，要找 x = 10。"
-      ],
-      "starter": "#include <stdio.h>\n\nint main() {\n    int a[7] = {2, 4, 6, 8, 10, 12, 14};\n    int n = 7, x = 10;\n    int lo = 0, hi = n - 1, ans = -1;\n    // 二分查找：每次看中间\n\n    printf(\"10 元在第 %d 位\\n\", ans);\n    return 0;\n}",
-      "solution": "#include <stdio.h>\n\nint main() {\n    int a[7] = {2, 4, 6, 8, 10, 12, 14};\n    int n = 7, x = 10;\n    int lo = 0, hi = n - 1, ans = -1;\n    while (lo <= hi) {\n        int mid = (lo + hi) / 2;\n        if (a[mid] == x) { ans = mid; break; }\n        else if (a[mid] < x) lo = mid + 1;\n        else hi = mid - 1;\n    }\n    printf(\"10 元在第 %d 位\\n\", ans);\n    return 0;\n}",
-      "target": [
-        "10 元在第 4 位"
-      ],
-      "hint": "在注释处写 <code>while (lo &lt;= hi) { int mid = (lo + hi) / 2; if (a[mid] == x) { ans = mid; break; } else if (a[mid] &lt; x) lo = mid + 1; else hi = mid - 1; }</code>。"
-    },
-    {
-      "id": "gh_arr_4",
-      "chap": 5,
-      "name": "数数来了几桌",
-      "icon": "🔢",
-      "tag": "频次统计",
-      "xp": 250,
-      "coin": 22,
-      "brief": "今天的桌号记录：<b>3 1 3 2 3 1 3</b>。数一数 <b>3 号桌</b>来了几次，输出 <b>3 号桌来了 4 次</b>。",
-      "teach": "<h4>计数器 + 条件</h4><p>数某个东西出现几次，套路永远是：准备一个计数器从 0 开始，从头扫一遍，遇到目标就加 1。</p><div class=\"newsnip\">int cnt = 0;\nfor (int i = 0; i &lt; n; i++) {\n    if (a[i] == target) cnt++;   // 遇到目标就记一笔\n}\nprintf(\"%d\\n\", cnt);</div><ul><li>计数器 <code>cnt</code> 一定要在循环外面先设成 0</li><li>判断要用 <code>==</code>（两个等号），写成一个等号会变成赋值</li><li>这个写法也能统计任何「符合条件的个数」，换个条件就行</li></ul>",
-      "demo": "#include <stdio.h>\n\nint main() {\n    int a[5] = {2, 5, 2, 7, 2};\n    int cnt = 0;\n    for (int i = 0; i < 5; i++)\n        if (a[i] == 2) cnt++;\n    printf(\"示例：2 出现了 %d 次\\n\", cnt);\n    return 0;\n}",
-      "notes": [
-        "示例统计 2 出现几次：2、2、2，共 3 次。",
-        "你的数组 <code>{3, 1, 3, 2, 3, 1, 3}</code>，目标是 3。",
-        "循环从 0 走到 6（长度 7）：<code>for (int i = 0; i &lt; 7; i++)</code>。",
-        "遇到 <code>a[i] == 3</code> 就让 <code>cnt++</code>。"
-      ],
-      "starter": "#include <stdio.h>\n\nint main() {\n    int a[7] = {3, 1, 3, 2, 3, 1, 3};\n    int cnt = 0;\n    // 数一数 3 出现了几次\n\n    printf(\"3 号桌来了 %d 次\\n\", cnt);\n    return 0;\n}",
-      "solution": "#include <stdio.h>\n\nint main() {\n    int a[7] = {3, 1, 3, 2, 3, 1, 3};\n    int cnt = 0;\n    for (int i = 0; i < 7; i++) {\n        if (a[i] == 3) cnt++;\n    }\n    printf(\"3 号桌来了 %d 次\\n\", cnt);\n    return 0;\n}",
-      "target": [
-        "3 号桌来了 4 次"
-      ],
-      "hint": "写 <code>for (int i = 0; i &lt; 7; i++) if (a[i] == 3) cnt++;</code>。"
-    },
-    {
-      "id": "gh_arr_5",
-      "chap": 5,
-      "name": "第二贵的菜",
-      "icon": "💸",
-      "tag": "找第二大",
-      "xp": 258,
-      "coin": 23,
-      "brief": "今日菜价：<b>18 35 24 35 29</b>。找出「第二贵」的价格（把重复的只算一次，也就是 29），输出 <b>第二贵是 29</b>。",
-      "teach": "<h4>两个擂主：最大和第二大</h4><p>只记一个最大值不够，要多记一个「第二大的」。扫到每个数时：比最大还大 → 原最大退到第二；否则只要比第二大还大（且不等于最大）→ 顶掉第二大。</p><div class=\"newsnip\">int m1 = -1, m2 = -1;\nfor (int i = 0; i &lt; n; i++) {\n    if (a[i] &gt; m1) { m2 = m1; m1 = a[i]; }\n    else if (a[i] &lt; m1 &amp;&amp; a[i] &gt; m2) m2 = a[i];\n}</div><ul><li><code>m1</code> 是最大，<code>m2</code> 是第二大，都从 -1 开始（价格不会是负数）</li><li>遇到更大的：先把旧的 <code>m1</code> 记到 <code>m2</code>，再更新 <code>m1</code></li><li>相等的时候不要更新，因为「重复的只算一次」</li></ul>",
-      "demo": "#include <stdio.h>\n\nint main() {\n    int a[4] = {5, 2, 9, 7};\n    int m1 = -1, m2 = -1;\n    for (int i = 0; i < 4; i++) {\n        if (a[i] > m1) { m2 = m1; m1 = a[i]; }\n        else if (a[i] < m1 && a[i] > m2) m2 = a[i];\n    }\n    printf(\"示例：第二贵是 %d\\n\", m2);\n    return 0;\n}",
-      "notes": [
-        "示例 {5,2,9,7}：m1 最后是 9，m2 是 7。",
-        "初始化 <code>int m1 = -1, m2 = -1;</code> 放在循环前。",
-        "<code>if (a[i] &gt; m1)</code> 时旧的最大值要让位给 m2：<code>m2 = m1; m1 = a[i];</code>",
-        "否则只有 <code>a[i] &lt; m1 &amp;&amp; a[i] &gt; m2</code> 才更新 m2——注意两个 35 不会被算两次。"
-      ],
-      "starter": "#include <stdio.h>\n\nint main() {\n    int a[5] = {18, 35, 24, 35, 29};\n    int m1 = -1, m2 = -1;\n    // 扫一遍，维护最大 m1 和第二大 m2\n\n    printf(\"第二贵是 %d\\n\", m2);\n    return 0;\n}",
-      "solution": "#include <stdio.h>\n\nint main() {\n    int a[5] = {18, 35, 24, 35, 29};\n    int m1 = -1, m2 = -1;\n    for (int i = 0; i < 5; i++) {\n        if (a[i] > m1) { m2 = m1; m1 = a[i]; }\n        else if (a[i] < m1 && a[i] > m2) m2 = a[i];\n    }\n    printf(\"第二贵是 %d\\n\", m2);\n    return 0;\n}",
-      "target": [
-        "第二贵是 29"
-      ],
-      "hint": "循环里写：<code>if (a[i] &gt; m1) { m2 = m1; m1 = a[i]; } else if (a[i] &lt; m1 &amp;&amp; a[i] &gt; m2) m2 = a[i];</code>。"
-    },
-    {
-      "id": "gh_boss_1",
-      "chap": 6,
-      "name": "一年里有多少个素数",
-      "icon": "📜",
-      "tag": "压轴 · 素数",
+      "hint": "内层写 <code>for (int j = 0; j &lt; i; j++) if (a[j] &lt; a[i] &amp;&amp; dp[j] + 1 &gt; dp[i]) dp[i] = dp[j] + 1;</code>。",
+      "id": "gh_deep_8",
+      "chap": 3,
       "boss": true,
-      "xp": 280,
-      "coin": 26,
-      "brief": "年终考核第一题：1 到 50 之间（含 1 和 50）一共有多少个<b>素数</b>？写一个 <code>isPrime(n)</code> 函数，再从 1 扫到 50 数一数。输出 <b>1~50 共有 15 个素数</b>。",
-      "teach": "<h4>素数：只能被 1 和它自己整除</h4><p>判断 n 是不是素数：从 2 试到 √n，只要找到一个能整除 n 的数，它就不是素数；一个都找不到就是素数。特别地，1 不是素数。</p><div class=\"newsnip\">int isPrime(int n) {\n    if (n &lt; 2) return 0;\n    for (int i = 2; i * i &lt;= n; i++) {\n        if (n % i == 0) return 0;   // 找到因子，不是素数\n    }\n    return 1;\n}</div><ul><li>用 <code>i * i &lt;= n</code> 当条件，试到根号 n 就够了</li><li><code>return 0;</code> 一执行就提前交卷（结束整个函数）</li><li>循环一圈都没被整除，就 <code>return 1;</code> 表示是素数</li></ul>",
-      "demo": "#include <stdio.h>\n\nint isPrime(int n) {\n    if (n < 2) return 0;\n    for (int i = 2; i * i <= n; i++) {\n        if (n % i == 0) return 0;\n    }\n    return 1;\n}\n\nint main() {\n    int cnt = 0;\n    for (int i = 1; i <= 20; i++) {\n        if (isPrime(i)) cnt++;\n    }\n    printf(\"示例：1~20 共有 %d 个素数\\n\", cnt);\n    return 0;\n}",
-      "notes": [
-        "示例把 1~20 的素数数了一遍：2 3 5 7 11 13 17 19，共 8 个。",
-        "<code>if (n &lt; 2) return 0;</code> 先把 1 排除掉——1 不是素数。",
-        "试除循环 <code>for (int i = 2; i * i &lt;= n; i++)</code>：能整除 <code>n % i == 0</code> 就 <code>return 0;</code>。",
-        "你的 <code>main</code> 要把范围改成 1 到 50：<code>for (int i = 1; i &lt;= 50; i++)</code>，再数 <code>isPrime(i)</code> 为真的个数。"
-      ],
-      "starter": "#include <stdio.h>\n\nint isPrime(int n) {\n    if (n < 2) return 0;\n    // 从 2 试到 i * i <= n\n\n    return 1;\n}\n\nint main() {\n    int cnt = 0;\n    for (int i = 1; i <= 20; i++) {\n        if (isPrime(i)) cnt++;\n    }\n    printf(\"1~50 共有 %d 个素数\\n\", cnt);\n    return 0;\n}",
-      "solution": "#include <stdio.h>\n\nint isPrime(int n) {\n    if (n < 2) return 0;\n    for (int i = 2; i * i <= n; i++) {\n        if (n % i == 0) return 0;\n    }\n    return 1;\n}\n\nint main() {\n    int cnt = 0;\n    for (int i = 1; i <= 50; i++) {\n        if (isPrime(i)) cnt++;\n    }\n    printf(\"1~50 共有 %d 个素数\\n\", cnt);\n    return 0;\n}",
-      "target": [
-        "1~50 共有 15 个素数"
-      ],
-      "hint": "isPrime 里补 <code>for (int i = 2; i * i &lt;= n; i++) if (n % i == 0) return 0;</code>；再把 main 的循环范围从 20 改成 50。"
-    },
-    {
-      "id": "gh_boss_2",
-      "chap": 6,
-      "name": "账本变二进制",
-      "icon": "💾",
-      "tag": "压轴 · 进制转换",
-      "boss": true,
-      "xp": 300,
-      "coin": 28,
-      "brief": "年终考核第二题：把账本上的 <b>45</b> 改写成二进制。办法：不停 <code>n % 2</code> 记下余数、<code>n = n / 2</code>，最后把余数倒着读。输出 <b>45 的二进制是 101101</b>。",
-      "teach": "<h4>除 2 取余，倒着排</h4><p>十进制转二进制：不断除以 2，把每次的余数记进数组；先算出来的是最低位，所以最后要从后往前读。</p><div class=\"newsnip\">int n = 45, a[20], len = 0;\nwhile (n &gt; 0) {\n    a[len] = n % 2;   // 记下余数（0 或 1）\n    len++;\n    n = n / 2;        // 商继续除\n}\nfor (int i = len - 1; i &gt;= 0; i--) printf(\"%d\", a[i]);</div><ul><li>用数组 <code>a</code> 存余数，<code>len</code> 记着存了几个</li><li>输出要倒着来：<code>i</code> 从 <code>len - 1</code> 递减到 0</li><li>最后别忘了换行 <code>printf(\"\\n\");</code></li></ul>",
-      "demo": "#include <stdio.h>\n\nint main() {\n    int n = 6, a[20], len = 0;\n    while (n > 0) {\n        a[len] = n % 2;\n        len++;\n        n = n / 2;\n    }\n    printf(\"示例：6 的二进制是 \");\n    for (int i = len - 1; i >= 0; i--) printf(\"%d\", a[i]);\n    printf(\"\\n\");\n    return 0;\n}",
-      "notes": [
-        "示例 6 → 余数 0、1、1，倒着读是 110。",
-        "循环条件 <code>while (n &gt; 0)</code>：45 一位一位变小，变成 0 就停。",
-        "余数数组是正序存的低位在前，所以打印用 <code>for (int i = len - 1; i &gt;= 0; i--)</code> 倒着打。",
-        "注意你的 main 里第一行 <code>printf(\"45 的二进制是 \");</code> 不要多打换行，数字后面才换行。"
-      ],
-      "starter": "#include <stdio.h>\n\nint main() {\n    int n = 45, a[20], len = 0;\n    // 除 2 取余存进 a，再倒着输出\n\n    printf(\"45 的二进制是 \");\n    for (int i = len - 1; i >= 0; i--) printf(\"%d\", a[i]);\n    printf(\"\\n\");\n    return 0;\n}",
-      "solution": "#include <stdio.h>\n\nint main() {\n    int n = 45, a[20], len = 0;\n    while (n > 0) {\n        a[len] = n % 2;\n        len++;\n        n = n / 2;\n    }\n    printf(\"45 的二进制是 \");\n    for (int i = len - 1; i >= 0; i--) printf(\"%d\", a[i]);\n    printf(\"\\n\");\n    return 0;\n}",
-      "target": [
-        "45 的二进制是 101101"
-      ],
-      "hint": "在注释处写：<code>while (n &gt; 0) { a[len] = n % 2; len++; n = n / 2; }</code>。"
-    },
-    {
-      "id": "gh_boss_3",
-      "chap": 6,
-      "name": "倒着念也一样",
-      "icon": "🏆",
-      "tag": "压轴 · 回文数",
-      "boss": true,
-      "xp": 320,
-      "coin": 30,
-      "brief": "年终压轴题：回文数就是正着念、倒着念都一样的数，比如 12321。把 <b>12321</b> 的数字倒过来：<code>rev = rev * 10 + n % 10</code>，再和原来比一比。输出 <b>12321 是回文数</b>。",
-      "teach": "<h4>把数字倒过来</h4><p>「乘法把倒好的部分往左推一位，加上新来的个位」——就是拆位循环的升级版：不是加，而是拼。</p><div class=\"newsnip\">int n = 12321, orig = n, rev = 0;\nwhile (n &gt; 0) {\n    rev = rev * 10 + n % 10;   // 把新的一位接到末尾\n    n = n / 10;\n}\nprintf(\"%d\\n\", rev);   // 12321</div><ul><li>示例：1234 → rev 依次变成 4 → 43 → 432 → 4321</li><li><code>orig</code> 用来记住原来的数——因为 <code>n</code> 最后会被拆成 0</li><li>倒完比一比：<code>rev == orig</code> 就是回文数</li></ul>",
-      "demo": "#include <stdio.h>\n\nint main() {\n    int n = 1234, orig = n, rev = 0;\n    while (n > 0) {\n        rev = rev * 10 + n % 10;\n        n = n / 10;\n    }\n    printf(\"示例：1234 倒过来是 %d\\n\", rev);\n    return 0;\n}",
-      "notes": [
-        "示例把 1234 倒成 4321：先 4，再 43，再 432，最后 4321。",
-        "<code>int orig = n;</code> 把原数存下来，后面 n 会被拆没。",
-        "<code>rev = rev * 10 + n % 10;</code> 是核心：旧结果左移一位，接上新数字。",
-        "最后用 <code>if (rev == orig)</code> 判断，是就打印 <code>%d 是回文数</code>。"
-      ],
-      "starter": "#include <stdio.h>\n\nint main() {\n    int n = 12321, orig = n, rev = 0;\n    // 拆位把 n 倒过来存进 rev\n\n    if (rev == orig) printf(\"%d 是回文数\\n\", orig);\n    else printf(\"%d 不是回文数\\n\", orig);\n    return 0;\n}",
-      "solution": "#include <stdio.h>\n\nint main() {\n    int n = 12321, orig = n, rev = 0;\n    while (n > 0) {\n        rev = rev * 10 + n % 10;\n        n = n / 10;\n    }\n    if (rev == orig) printf(\"%d 是回文数\\n\", orig);\n    else printf(\"%d 不是回文数\\n\", orig);\n    return 0;\n}",
-      "target": [
-        "12321 是回文数"
-      ],
-      "hint": "写 <code>while (n &gt; 0) { rev = rev * 10 + n % 10; n = n / 10; }</code>，剩下的模板已经写好了。"
+      "xp": 128,
+      "coin": 12
     }
   ]
 }

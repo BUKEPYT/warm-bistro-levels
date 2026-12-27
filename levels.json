@@ -1,0 +1,89 @@
+{
+  "schema": "warm-bistro-pack",
+  "version": "2027.01.01",
+  "name": "雪夜加餐",
+  "note": "番外篇：三桌冬日新客人（printf 多行 / for 循环 / 数组+函数）。",
+  "chapters": [
+    {
+      "title": "第二十三章 · 雪夜加餐"
+    }
+  ],
+  "levels": [
+    {
+      "id": "gh_snow_1",
+      "chap": 1,
+      "name": "雪夜的第一碗汤",
+      "icon": "🍲",
+      "tag": "printf 输出",
+      "xp": 130,
+      "coin": 10,
+      "brief": "下雪了，门口来了一只冻得直跺脚的小刺猬。先把热汤的招牌挂出去——按顺序打印这四行：<b>=== 雪夜加餐 ===</b> ／ <b>热可可 12</b> ／ <b>烤红薯 8</b> ／ <b>小汤圆 6</b>",
+      "teach": "<h4>四条 printf，四行字</h4><p>想让屏幕出现四行字，就写四条 <code>printf</code>；每一行最后都别忘写 <code>\\n</code>，不然下一句会挤到同一行里去。</p><div class=\"newsnip\">printf(\"=== 今日例汤 ===\\n\");\nprintf(\"玉米排骨 10\\n\");</div><ul><li><code>\\n</code> 是换行符，写在哪就在哪换行</li><li>等号、空格、数字都要和题目里一字不差</li><li>每条语句结尾都要有分号 <code>;</code></li></ul>",
+      "demo": "#include <stdio.h>\n\nint main() {\n    printf(\"=== 今日例汤 ===\\n\");\n    printf(\"玉米排骨 10\\n\");\n    printf(\"萝卜牛腩 14\\n\");\n    return 0;\n}",
+      "notes": [
+        "<code>printf(\"文字\\n\");</code>：把双引号里的字原样打印出来，<code>\\n</code> 负责换行。",
+        "示例里第一行是招牌：<code>=== 今日例汤 ===</code>；你的招牌写的是 <code>=== 雪夜加餐 ===</code>。",
+        "第二行开始是「菜名 + 空格 + 价钱」，每一行各写一条 printf，末尾都带 <code>\\n</code>。",
+        "四条都写完，最后再 <code>return 0;</code> 收尾。"
+      ],
+      "starter": "#include <stdio.h>\n\nint main() {\n    printf(\"=== 雪夜加餐 ===\\n\");\n    // 再把后面三行补上：热可可、烤红薯、小汤圆\n\n    return 0;\n}",
+      "solution": "#include <stdio.h>\n\nint main() {\n    printf(\"=== 雪夜加餐 ===\\n\");\n    printf(\"热可可 12\\n\");\n    printf(\"烤红薯 8\\n\");\n    printf(\"小汤圆 6\\n\");\n    return 0;\n}",
+      "target": [
+        "=== 雪夜加餐 ===",
+        "热可可 12",
+        "烤红薯 8",
+        "小汤圆 6"
+      ],
+      "hint": "还差三行，一行一条：<code>printf(\"热可可 12\\n\");</code>，再把烤红薯、小汤圆照着写出来。"
+    },
+    {
+      "id": "gh_snow_2",
+      "chap": 1,
+      "name": "数铜板的守夜人",
+      "icon": "🪙",
+      "tag": "for 循环",
+      "xp": 150,
+      "coin": 12,
+      "brief": "守夜人每晚往罐子里放铜板：第 1 晚放 1 枚，第 2 晚放 2 枚……第 12 晚放 12 枚。<b>12 个晚上一共攒了多少枚？</b>输出这个数。",
+      "teach": "<h4>for —— 让一句话重复做</h4><p>要加 1 到 12，不用把 12 遍加法手写出来。让 <code>i</code> 从 1 走到 12，每走一步就把 <code>i</code> 加进总和里。</p><div class=\"newsnip\">int sum = 0;\nfor (int i = 1; i &lt;= 5; i++) {\n    sum += i;            // 等价于 sum = sum + i;\n}\nprintf(\"%d\\n\", sum);    // 15</div><ul><li><code>i &lt;= 12</code> 里的等号不能丢，丢了就少算最后一晚</li><li><code>sum</code> 要从 0 开始，不然会把旧值也加进来</li><li><code>%d</code> 是整数的占位符，要被打印的数写在逗号后面</li></ul>",
+      "demo": "#include <stdio.h>\n\nint main() {\n    int sum = 0;\n    for (int i = 1; i <= 5; i++) {\n        sum += i;\n    }\n    printf(\"一共 %d 枚\\n\", sum);\n    return 0;\n}",
+      "notes": [
+        "<code>int sum = 0;</code>：先准备一个空罐子，初始是 0。",
+        "<code>for (int i = 1; i &lt;= 5; i++)</code>：i 从 1 开始，每次加 1，一直到 5 为止，大括号里的内容就会做 5 遍。",
+        "<code>sum += i;</code>：每一遍都把当前这一晚的铜板数倒进罐子里。",
+        "循环结束后 <code>printf(\"%d\\n\", sum);</code> 把总数打印出来。你的题目要数到 12。"
+      ],
+      "starter": "#include <stdio.h>\n\nint main() {\n    int sum = 0;\n    // 用 for 让 i 从 1 走到 12\n\n    printf(\"%d\\n\", sum);\n    return 0;\n}",
+      "solution": "#include <stdio.h>\n\nint main() {\n    int sum = 0;\n    for (int i = 1; i <= 12; i++) {\n        sum += i;\n    }\n    printf(\"%d\\n\", sum);\n    return 0;\n}",
+      "target": [
+        "78"
+      ],
+      "hint": "在注释那里写：<code>for (int i = 1; i &lt;= 12; i++) sum += i;</code>，然后直接出餐。"
+    },
+    {
+      "id": "gh_snow_3",
+      "chap": 1,
+      "name": "糖葫芦摊算账",
+      "icon": "🍡",
+      "tag": "数组 + 函数",
+      "xp": 180,
+      "coin": 15,
+      "brief": "糖葫芦摊上 6 串的价钱是 <b>5 8 9 6 7 7</b>。请把 <code>total</code> 和 <code>biggest</code> 两个函数补完：算出一共多少钱、最贵的一串多少钱，按顺序输出两行：<b>sum = 42</b> 和 <b>max = 9</b>。",
+      "teach": "<h4>把一段活儿交给函数</h4><p>「把整排数加起来」和「找出最大的那个」，都是从头到尾扫一遍数组。写成两个函数之后，<code>main</code> 里只要喊一声名字就行。</p><div class=\"newsnip\">int total(int a[], int n) {\n    int s = 0;\n    for (int i = 0; i &lt; n; i++) s += a[i];\n    return s;\n}\n\nint biggest(int a[], int n) {\n    int mx = a[0];              // 先假设第一串最贵\n    for (int i = 1; i &lt; n; i++)\n        if (a[i] &gt; mx) mx = a[i];\n    return mx;\n}</div><ul><li><code>int a[]</code> 当参数：传进来的是数组的第一个地址，函数里直接用 <code>a[i]</code> 取每一项</li><li><code>n</code> 是数组有多长，循环从 0 走到 <code>n - 1</code></li><li>找最大：先请 <code>a[0]</code> 当擂主，后面每一个来挑战，赢了就换人</li></ul>",
+      "demo": "#include <stdio.h>\n\nint total(int a[], int n) {\n    int s = 0;\n    for (int i = 0; i < n; i++) s += a[i];\n    return s;\n}\n\nint main() {\n    int price[4] = {3, 8, 5, 6};\n    printf(\"sum = %d\\n\", total(price, 4));\n    return 0;\n}",
+      "notes": [
+        "示例先演示了求和函数 <code>total</code>：<code>s</code> 从 0 出发，一路把 <code>a[i]</code> 加进去。",
+        "你的 <code>total</code> 已经写好了参数和返回；把 <code>for</code> 循环补在注释的位置，就能算出 6 串的总价。",
+        "<code>biggest</code> 要你自己写：先让 <code>mx = a[0]</code>，再从 <code>i = 1</code> 开始比，遇到更大的就 <code>mx = a[i]</code>。",
+        "两个函数都返回一个 <code>int</code>，<code>main</code> 里用 <code>printf(\"sum = %d\\n\", total(price, 6));</code> 打印。"
+      ],
+      "starter": "#include <stdio.h>\n\n// 求 6 串的总价\nint total(int a[], int n) {\n    int s = 0;\n    // 在这里写循环\n\n    return s;\n}\n\n// 找最贵的一串\nint biggest(int a[], int n) {\n    int mx = 0;\n    // 在这里写循环\n\n    return mx;\n}\n\nint main() {\n    int price[6] = {5, 8, 9, 6, 7, 7};\n    printf(\"sum = %d\\n\", total(price, 6));\n    printf(\"max = %d\\n\", biggest(price, 6));\n    return 0;\n}",
+      "solution": "#include <stdio.h>\n\n// 求 6 串的总价\nint total(int a[], int n) {\n    int s = 0;\n    for (int i = 0; i < n; i++) {\n        s += a[i];\n    }\n    return s;\n}\n\n// 找最贵的一串\nint biggest(int a[], int n) {\n    int mx = a[0];\n    for (int i = 1; i < n; i++) {\n        if (a[i] > mx) mx = a[i];\n    }\n    return mx;\n}\n\nint main() {\n    int price[6] = {5, 8, 9, 6, 7, 7};\n    printf(\"sum = %d\\n\", total(price, 6));\n    printf(\"max = %d\\n\", biggest(price, 6));\n    return 0;\n}",
+      "target": [
+        "sum = 42",
+        "max = 9"
+      ],
+      "hint": "<code>total</code> 里写 <code>for (int i = 0; i &lt; n; i++) s += a[i];</code>；<code>biggest</code> 里先把 <code>mx = a[0];</code>，再循环比较 <code>if (a[i] &gt; mx) mx = a[i];</code>。"
+    }
+  ]
+}
